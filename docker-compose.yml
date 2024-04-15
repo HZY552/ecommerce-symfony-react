@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  php-apache:
+    build: ./symfony
+    container_name: symfony_backend
+    ports:
+      - "8000:80"
+    volumes:
+      - ./symfony:/var/www/html
+    environment:
+      - DATABASE_URL=postgres://user_dev:REDACTED:5432/dev_600
+
+  nextjs:
+    build: ./next 
+    container_name: nextjs_frontend
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./next:/app
+    depends_on:
+      - php-apache
+
+  postgres:
+    image: postgres:13
+    container_name: postgres_database
+    environment:
+      POSTGRES_DB: dev_600
+      POSTGRES_USER: user_dev
+      POSTGRES_PASSWORD: REDACTED
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:

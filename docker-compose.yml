@@ -9,7 +9,7 @@ services:
     volumes:
       - ./symfony:/var/www/html
     environment:
-      - DATABASE_URL=postgres://user_dev:REDACTED:5432/dev_600
+      - DATABASE_URL=postgresql://user_dev:REDACTED:5432/dev_600?serverVersion=16&charset=utf8
 
   nextjs:
     build: ./next 

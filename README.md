@@ -22,6 +22,14 @@ php bin/console cache:clear
 docker-compose up --build
 ```
 
+Run on Docker Desktop in postgre_sql terminal to verify table
+
+```bash
+psql -d dev_600 -U user_dev
+\c dev_600
+```
+
+
 ## Delete Docker
 
 ```bash

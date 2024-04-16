@@ -3,14 +3,12 @@
 namespace App\Controller;
 
 use App\Entity\User;
-use App\Entity\UserProfile;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\HttpClient\HttpClient;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpKernel\Attribute\AsController;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+use Symfony\Component\Routing\Annotation\Route;
 
 class ApiRegisterController extends AbstractController
 {   
@@ -30,6 +28,10 @@ class ApiRegisterController extends AbstractController
         $data = json_decode($post_data,true);
         $email = $data["email"];
         $password = $data["password"];
+        $first_name = $data["firstname"];
+        $last_name = $data["lastname"];
+        $phone = $data["phone"];
+        $address = $data["address"];
         
         $isUserExists = $this->check_user($email);
         $role = ["ROLE_USER"];
@@ -44,6 +46,11 @@ class ApiRegisterController extends AbstractController
                         $password
                     )
                 );
+
+                $user->setFirstName($first_name);
+                $user->setLastName($last_name);
+                $user->setPhone($phone);
+                $user->setAddress($address);
                     
                 $user->setRoles($role);
                 $this->entityManager->persist($user);
@@ -74,9 +81,10 @@ class ApiRegisterController extends AbstractController
         return !empty($user);
     }
 
-    #[Route('/api', name: 'api_index')]
-    public function api(): JsonResponse
+    private function error_message($error_message,$http_code):JsonResponse
     {
-        return new JsonResponse("ok");
+        $res = new JsonResponse($error_message);
+        $res->setStatusCode($http_code);
+        return $res;
     }
 }

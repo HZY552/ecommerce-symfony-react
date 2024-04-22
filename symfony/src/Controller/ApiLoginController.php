@@ -43,7 +43,7 @@ class ApiLoginController extends AbstractController
             return $this->json(['error' => 'Invalid credentials'], 401);
         }
 
-        return $this->json(['Message' => 'Logged in successfully.'], Response::HTTP_OK);
+        // return $this->json(['Message' => 'Logged in successfully.'], Response::HTTP_OK);
     }
 
     private function getUserByEmail($email): ?User

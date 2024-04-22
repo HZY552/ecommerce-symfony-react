@@ -9,7 +9,12 @@ services:
     volumes:
       - ./symfony:/var/www/html
     environment:
+      - APP_ENV=dev
+      - APP_SECRET=REDACTED
       - DATABASE_URL=postgresql://user_dev:REDACTED:5432/dev_600?serverVersion=16&charset=utf8
+      - JWT_SECRET_KEY=REDACTED
+      - JWT_PUBLIC_KEY=%kernel.project_dir%/config/jwt/public.pem
+      - JWT_PASSPHRASE=REDACTED
 
   nextjs:
     build: ./next 

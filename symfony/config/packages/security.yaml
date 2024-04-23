@@ -31,10 +31,6 @@ security:
             stateless: true
             jwt: ~
 
-        main:   
-            lazy: true
-            provider: app_user_provider
-
             # activate different ways to authenticate
             # https://symfony.com/doc/current/security.html#the-firewall
             # https://symfony.com/doc/current/security/impersonating_user.html
@@ -46,7 +42,7 @@ security:
     access_control:
         - { path: ^/api/login, roles: PUBLIC_ACCESS }
         - { path: ^/api/register, roles: PUBLIC_ACCESS }
-        - { path: ^/api,       roles: IS_AUTHENTICATED_FULLY }
+        - { path: ^/api, roles: IS_AUTHENTICATED_FULLY }
 
 when@test:
     security:

@@ -12,5 +12,5 @@ RUN npm install
 COPY . .
 
 # 在容器启动时运行开发服务器
-CMD ["npm", "run", "dev"]
+CMD ["npm", "start"]
 

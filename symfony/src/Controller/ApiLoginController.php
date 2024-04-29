@@ -7,7 +7,6 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
-use Symfony\Component\Security\Http\Attribute\CurrentUser;
 use App\Entity\User;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -15,8 +14,8 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 class ApiLoginController extends AbstractController
 {   
 
-    private $entityManager;
-    private $userPasswordHasher;
+    private EntityManagerInterface $entityManager;
+    private UserPasswordHasherInterface $userPasswordHasher;
     public function __construct(EntityManagerInterface $entityManager,UserPasswordHasherInterface $userPasswordHasher)
     {
         $this->entityManager = $entityManager;
@@ -32,18 +31,16 @@ class ApiLoginController extends AbstractController
         $password = $data['password'] ?? null;
 
         if (empty($email) || empty($password)) {
-            return $this->json([
-                'error' => 'Email and password are required.'
-            ], JsonResponse::HTTP_BAD_REQUEST);
+            return new JsonResponse(['error' => 'User not found'], Response::HTTP_BAD_REQUEST);
         }
 
         $user = $this->getUserByEmail($email);
 
         if (!$user || !$this->userPasswordHasher->isPasswordValid($user, $password)) {
-            return $this->json(['error' => 'Invalid credentials'], 401);
+            return new JsonResponse(['error' => 'User not found'], Response::HTTP_BAD_REQUEST);
         }
 
-        return $this->json(['Message' => 'Logged in successfully.'], Response::HTTP_OK);
+        return new JsonResponse(['success' => true],Response::HTTP_OK);
     }
 
     private function getUserByEmail($email): ?User

@@ -7,6 +7,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Annotation\Route;
 
@@ -61,17 +62,13 @@ class ApiRegisterController extends AbstractController
                     "user_email" => $email
                 ];
 
-
-                $res = new JsonResponse($data);
-                $res->setStatusCode(200);
+                return new JsonResponse($data,Response::HTTP_OK);
             }else{
-                $res = $this->error_message(["message" => "Error email format !"],400);
+                return new JsonResponse(["message" => "Error email format !"],Response::HTTP_BAD_REQUEST);
             }
         }else{
-            $res = $this->error_message(["message" => "User Exist !"],400);
+            return new JsonResponse(["message" => "User Exist !"],Response::HTTP_BAD_REQUEST);
         }
-
-        return $res;
     }
 
     private function check_user($email):bool
@@ -79,12 +76,5 @@ class ApiRegisterController extends AbstractController
         $user = $this->entityManager->getRepository(User::class)->findBy(["email"=>$email]);
 
         return !empty($user);
-    }
-
-    private function error_message($error_message,$http_code):JsonResponse
-    {
-        $res = new JsonResponse($error_message);
-        $res->setStatusCode($http_code);
-        return $res;
     }
 }

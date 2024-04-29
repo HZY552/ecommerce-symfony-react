@@ -21,6 +21,18 @@ class ProductRepository extends ServiceEntityRepository
         parent::__construct($registry, Product::class);
     }
 
+    public function findProductByName(string $keyword)
+    {
+        return $this->createQueryBuilder('p')
+            ->select('p')
+            ->where('LOWER(p.name) LIKE LOWER(:keyword)')
+            ->setParameter('keyword', '%' . strtolower($keyword) . '%')
+            ->getQuery()
+            ->getResult();
+    }
+
+
+
     //    /**
     //     * @return Product[] Returns an array of Product objects
     //     */

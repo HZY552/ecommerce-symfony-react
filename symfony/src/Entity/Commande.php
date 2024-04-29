@@ -28,6 +28,9 @@ class Commande
     #[ORM\ManyToMany(targetEntity: Product::class, inversedBy: 'commandes')]
     private Collection $list_product;
 
+    #[ORM\Column]
+    private ?bool $delete_commande = null;
+
     public function __construct()
     {
         $this->list_product = new ArrayCollection();
@@ -87,6 +90,18 @@ class Commande
     public function removeListProduct(Product $listProduct): static
     {
         $this->list_product->removeElement($listProduct);
+
+        return $this;
+    }
+
+    public function isDeleteCommande(): ?bool
+    {
+        return $this->delete_commande;
+    }
+
+    public function setDeleteCommande(bool $delete_commande): static
+    {
+        $this->delete_commande = $delete_commande;
 
         return $this;
     }

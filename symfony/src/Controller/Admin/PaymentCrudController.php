@@ -5,6 +5,7 @@ namespace App\Controller\Admin;
 use App\Entity\Payment;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\BooleanField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IntegerField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
@@ -25,6 +26,7 @@ class PaymentCrudController extends AbstractCrudController
             AssociationField::new('commande_id'),
             TextField::new('price_total'),
             IntegerField::new('status'),
+            BooleanField::new('delete_payment'),
         ];
     }
 

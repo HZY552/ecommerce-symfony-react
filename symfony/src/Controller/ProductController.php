@@ -6,6 +6,7 @@ use App\Entity\Product;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
@@ -18,8 +19,8 @@ class ProductController extends AbstractController
         $this->entityManager = $entityManager;
     }
 
-    #[Route('/api/get_all_product', name: 'app_product')]
-    public function index(): Response
+    #[Route('/api/get_all_product', name: 'app_get_all_product',methods: ['GET'])]
+    public function get_all_product(): Response
     {
         $all_products = $this->entityManager->getRepository(Product::class)->findAll();
 
@@ -27,23 +28,10 @@ class ProductController extends AbstractController
             return new JsonResponse(['message' => 'No products found'], Response::HTTP_NOT_FOUND);
         }
 
-        $product_data = [];
-
         foreach ($all_products as $product) {
             if ($product->isShowProduct()){
-                $product_data[] = [
-                    'id' => $product->getId(),
-                    'name' => $product->getName(),
-                    'price' => $product->getPrice() . '€',
-                    'description' => $product->getDiscription(),
-                    'image1' => $product->getImage1(),
-                    'image2' => $product->getImage2(),
-                    'image3' => $product->getImage3(),
-                    'image4' => $product->getImage4(),
-                    'stock' => $product->getStock(),
-                    'marque' => $product->getMarque()->getName(),
-                    'category' => $product->getSubcategory()->getMainCatrgory()->getName(),
-                    'subcategory' => $product->getSubcategory()->getName()
+                $product_data = [
+                    $this->EntityToJson($product)
                 ];
             }
         }
@@ -53,5 +41,71 @@ class ProductController extends AbstractController
         }
 
         return new JsonResponse($product_data, Response::HTTP_OK);
+    }
+
+    #[Route('/api/get_product_by_id', name: 'app_get_product_by_id',methods: ['GET'])]
+    public function get_product_by_id(Request $request): JsonResponse
+    {
+        $id = $request->query->get('id', '');
+
+        if (empty($id)) {
+            return new JsonResponse(['message' => 'No product found'], Response::HTTP_NOT_FOUND);
+        }
+
+        $product = $this->entityManager->getRepository(Product::class)->findOneBy(['id' => $id]);
+
+        if (empty($product)) {
+            return new JsonResponse(['message' => 'No product found'], Response::HTTP_NOT_FOUND);
+        }
+
+        return new JsonResponse($this->EntityToJson($product), Response::HTTP_OK);
+    }
+
+    #[Route('/api/get_product_by_key', name: 'app_get_product_by_key',methods: ['GET'])]
+    public function get_product_by_key(Request $request): JsonResponse
+    {
+        $keyword = $request->query->get('key', '');
+
+        if (empty($keyword)) {
+            return new JsonResponse(['message' => 'No product found'], Response::HTTP_NOT_FOUND);
+        }
+
+        $products = $this->entityManager->getRepository(Product::class)->findProductByName($keyword);
+
+        if (empty($products)) {
+            return new JsonResponse(['message' => 'No product found with ' . $keyword], Response::HTTP_NOT_FOUND);
+        }
+
+        foreach ($products as $product) {
+            if ($product->isShowProduct()){
+                $product_data = [
+                    $this->EntityToJson($product)
+                ];
+            }
+        }
+
+        return new JsonResponse($product_data, Response::HTTP_OK);
+    }
+
+    public function EntityToJson(Product $product)
+    {
+        if ($product->isShowProduct()){
+            return [
+                'id' => $product->getId(),
+                'name' => $product->getName(),
+                'price' => $product->getPrice() . '€',
+                'description' => $product->getDiscription(),
+                'image1' => $product->getImage1(),
+                'image2' => $product->getImage2(),
+                'image3' => $product->getImage3(),
+                'image4' => $product->getImage4(),
+                'stock' => $product->getStock(),
+                'marque' => $product->getMarque()->getName(),
+                'category' => $product->getSubcategory()->getMainCatrgory()->getName(),
+                'subcategory' => $product->getSubcategory()->getName()
+            ];
+        }
+
+        return null;
     }
 }

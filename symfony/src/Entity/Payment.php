@@ -23,6 +23,9 @@ class Payment
     #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 2)]
     private ?string $price_total = null;
 
+    #[ORM\Column]
+    private ?bool $delete_payment = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -65,6 +68,18 @@ class Payment
     public function setPriceTotal(string $price_total): static
     {
         $this->price_total = $price_total;
+
+        return $this;
+    }
+
+    public function isDeletePayment(): ?bool
+    {
+        return $this->delete_payment;
+    }
+
+    public function setDeletePayment(bool $delete_payment): static
+    {
+        $this->delete_payment = $delete_payment;
 
         return $this;
     }

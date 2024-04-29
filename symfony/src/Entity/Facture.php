@@ -23,6 +23,9 @@ class Facture
     #[ORM\Column(type: Types::DECIMAL, precision: 5, scale: 2)]
     private ?string $price_total = null;
 
+    #[ORM\Column]
+    private ?bool $delete_facture = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -60,6 +63,18 @@ class Facture
     public function setPriceTotal(string $price_total): static
     {
         $this->price_total = $price_total;
+
+        return $this;
+    }
+
+    public function isDeleteFacture(): ?bool
+    {
+        return $this->delete_facture;
+    }
+
+    public function setDeleteFacture(bool $delete_facture): static
+    {
+        $this->delete_facture = $delete_facture;
 
         return $this;
     }

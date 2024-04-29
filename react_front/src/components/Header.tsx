@@ -1,3 +1,5 @@
+import React, { useState, useEffect } from 'react';
+import axios from 'axios';
 import Button from 'react-bootstrap/Button';
 import Container from 'react-bootstrap/Container';
 import Form from 'react-bootstrap/Form';
@@ -5,24 +7,47 @@ import Nav from 'react-bootstrap/Nav';
 import Navbar from 'react-bootstrap/Navbar';
 import NavDropdown from 'react-bootstrap/NavDropdown';
 
+interface Subcategory {
+    name: string;
+}
+
+interface Category {
+    name: string;
+    subcategory: Subcategory[];
+}
+
 function NavScrollExample() {
+    const [categories, setCategories] = useState<Category[]>([]);
+
+    useEffect(() => {
+        axios.get('http://localhost:8000/api/category/get_all_category')
+            .then(response => {
+                setCategories(response.data);
+            })
+            .catch(error => {
+                console.error('There was an error!', error);
+            });
+    }, []);
+
     return (
-        // change header seach
-        <header className="top-0 bg-white shadow-lg bg-white" style={{position: "sticky", zIndex: 99}}>
+        <header className="top-0 bg-white shadow-lg bg-white" style={{ position: "sticky", zIndex: 99 }}>
             <Navbar expand="lg" className="p-4">
                 <Container fluid>
                     <Navbar.Brand href="/">T-WEB-600-PAR_7</Navbar.Brand>
                     <Navbar.Toggle aria-controls="navbarScroll" />
                     <Navbar.Collapse id="navbarScroll" style={{ justifyContent: 'center' }}>
-                        <Form className="d-flex">
-                            <Form.Control
-                                type="search"
-                                placeholder="Search"
-                                className="me-2"
-                                aria-label="Search"
-                            />
-                            <Button variant="outline-success">Search</Button>
-                        </Form>
+
+                        <Nav className="my-2 my-lg-0">
+                            {categories.map(category => (
+                                <NavDropdown title={category.name} key={category.name}>
+                                    {category.subcategory.map(sub => (
+                                        <NavDropdown.Item key={sub.name} href={`/${category.name}/${sub.name}`} className="p-3">
+                                            {sub.name}
+                                        </NavDropdown.Item>
+                                    ))}
+                                </NavDropdown>
+                            ))}
+                        </Nav>
                     </Navbar.Collapse>
                     <Nav>
                         <Nav.Link href="/login">Login</Nav.Link>
@@ -30,7 +55,6 @@ function NavScrollExample() {
                 </Container>
             </Navbar>
         </header>
-
     );
 }
 

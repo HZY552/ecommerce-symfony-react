@@ -20,7 +20,7 @@ class Facture
     #[ORM\ManyToOne(inversedBy: 'factures')]
     private ?User $user_id = null;
 
-    #[ORM\Column(type: Types::DECIMAL, precision: 5, scale: 2)]
+    #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 2)]
     private ?string $price_total = null;
 
     #[ORM\Column]

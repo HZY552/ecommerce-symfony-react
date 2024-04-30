@@ -20,7 +20,11 @@ function NavScrollExample() {
     const [categories, setCategories] = useState<Category[]>([]);
 
     useEffect(() => {
-        axios.get('http://localhost:8000/api/category/get_all_category')
+        axios.get('https://localhost:8000/api/category/get_all_category',{
+            headers:{
+                Accept: 'application/json',
+            }
+        })
             .then(response => {
                 setCategories(response.data);
             })

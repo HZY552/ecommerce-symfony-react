@@ -45,7 +45,7 @@ security:
         - { path: ^/api/get_all_product, roles: PUBLIC_ACCESS }
         - { path: ^/api/get_product_by_id, roles: PUBLIC_ACCESS }
         - { path: ^/api/get_product_by_key, roles: PUBLIC_ACCESS }
-        - { path: ^/api/get_product_by_category, roles: PUBLIC_ACCESS }
+        - { path: ^/api/product/get_product_by_category, roles: PUBLIC_ACCESS }
         - { path: ^/api/category/get_all_category, roles: PUBLIC_ACCESS }
         - { path: ^/api, roles: IS_AUTHENTICATED_FULLY }
 

@@ -32,11 +32,13 @@ class CategoryController extends AbstractController
 
             foreach ($category->getSubCategories() as $subcategory) {
                 $data_subcategory[] = [
+                    'id' => $subcategory->getId(),
                     'name' => $subcategory->getName(),
                 ];
             }
 
             $data[] = [
+                'id' => $category->getId(),
                 'name' => $category->getName(),
                 'subcategory' => $data_subcategory
             ];

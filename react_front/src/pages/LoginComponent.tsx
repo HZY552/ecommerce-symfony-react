@@ -3,14 +3,32 @@ import Form from 'react-bootstrap/Form';
 import InputGroup from 'react-bootstrap/InputGroup';
 import Container from "react-bootstrap/Container";
 import Button from 'react-bootstrap/Button';
+import axios from "axios";
+import {AsyncLocalStorage} from "node:async_hooks";
 
+interface token {
+    token: string;
+}
 
 const LoginComponent: React.FC = () => {
     const [userEmail,setUserEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [token, setToken] = useState<token>();
 
     const handleLogin = async ()=> {
-        console.log(userEmail + " " + password);
+        axios.post('https://localhost:8000/api/login',{
+            email: userEmail,
+            password: password,
+        },{
+            headers:{
+                Accept: 'application/json',
+            }
+        }).then(response => {
+            setToken(response.data);
+            console.log(response.data);
+        }).catch(error => {
+            console.error('There was an error!', error);
+        })
     }
 
     return (

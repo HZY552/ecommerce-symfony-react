@@ -59,7 +59,7 @@ const HomeComponent: React.FC = () => {
             }
         }).then(response => {
             setProductsComposants(response.data);
-        }).catch(errot => {
+        }).catch(error => {
             console.error('There was an error!', error);
         })
 
@@ -69,7 +69,7 @@ const HomeComponent: React.FC = () => {
             }
         }).then(response => {
             setPeripheriqueComposants(response.data);
-        }).catch(errot => {
+        }).catch(error => {
             console.error('There was an error!', error);
         })
 
@@ -79,7 +79,7 @@ const HomeComponent: React.FC = () => {
             }
         }).then(response => {
             setproductPcgamer(response.data);
-        }).catch(errot => {
+        }).catch(error => {
             console.error('There was an error!', error);
         })
 
@@ -89,7 +89,7 @@ const HomeComponent: React.FC = () => {
             }
         }).then(response => {
             setproductPcportable(response.data);
-        }).catch(errot => {
+        }).catch(error => {
             console.error('There was an error!', error);
         })
     }, []);

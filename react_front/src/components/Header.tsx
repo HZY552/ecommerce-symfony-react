@@ -1,12 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import Button from 'react-bootstrap/Button';
 import Container from 'react-bootstrap/Container';
-import Form from 'react-bootstrap/Form';
 import Nav from 'react-bootstrap/Nav';
 import Navbar from 'react-bootstrap/Navbar';
 import NavDropdown from 'react-bootstrap/NavDropdown';
-
+import { useAuth } from '../AuthProvider';
 
 interface Subcategory {
     name: string;
@@ -19,6 +17,7 @@ interface Category {
 
 function NavScrollExample() {
     const [categories, setCategories] = useState<Category[]>([]);
+    const { token } = useAuth();
 
     useEffect(() => {
         axios.get('https://localhost:8000/api/category/get_all_category',{
@@ -34,13 +33,15 @@ function NavScrollExample() {
             });
     }, []);
 
+
+
     return (
         <header className="top-0 bg-white shadow-lg bg-white" style={{ position: "sticky", zIndex: 99 }}>
             <Navbar expand="lg" className="p-4">
                 <Container fluid>
                     <Navbar.Brand href="/">
                         <img
-                        src="storelogo.png"
+                        src="http://localhost:3000/storelogo.png"
                         width="250"
                         height="100"
                         alt="logo"
@@ -61,9 +62,15 @@ function NavScrollExample() {
                             ))}
                         </Nav>
                     </Navbar.Collapse>
-                    <Nav>
-                        <Nav.Link href="/login">S'identifier</Nav.Link>
-                    </Nav>
+                    {token ? (
+                        <Nav>
+                            <Nav.Link href="/user/profile">Profile</Nav.Link>
+                        </Nav>
+                    ) : (
+                        <Nav>
+                            <Nav.Link href="/login">S'identifier</Nav.Link>
+                        </Nav>
+                    )}
                 </Container>
             </Navbar>
         </header>

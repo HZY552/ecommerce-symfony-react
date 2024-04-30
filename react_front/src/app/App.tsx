@@ -5,6 +5,8 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import HomeComponent from "../pages/HomeComponent";
 import LoginComponent from "../pages/LoginComponent";
+import UserProfileComponent from "../pages/UserProfileComponent";
+import ProtectedRoute from "../ProtectedRoute";
 
 const App: React.FC = () => {
 
@@ -14,6 +16,11 @@ const App: React.FC = () => {
             <Routes>
                 <Route path="/" element={<HomeComponent />} />
                 <Route path="/login" element={<LoginComponent />} />
+                <Route path="/user/profile" element={
+                        <ProtectedRoute>
+                            <UserProfileComponent/>
+                        </ProtectedRoute>
+                    } />
             </Routes>
             <Footer />
         </Router>

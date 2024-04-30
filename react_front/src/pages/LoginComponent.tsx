@@ -1,5 +1,9 @@
 import React, { useState } from 'react';
-import axios from 'axios';
+import Form from 'react-bootstrap/Form';
+import InputGroup from 'react-bootstrap/InputGroup';
+import Container from "react-bootstrap/Container";
+import Button from 'react-bootstrap/Button';
+
 
 const LoginComponent: React.FC = () => {
     const [userEmail,setUserEmail] = useState('');
@@ -11,12 +15,37 @@ const LoginComponent: React.FC = () => {
 
     return (
         // change style
-        <div>
-            <input type="text" value={userEmail} onChange={e => setUserEmail(e.target.value)} placeholder="Username" />
-            <input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Password" />
-            <button onClick={handleLogin}>Login</button>
-        </div>
-    )
+        <Container className="pt-5 mt-5">
+            <h1 className="text-center mb-5">Login to Epi-Tech Store</h1>
+            <InputGroup className="mb-3 mt-5">
+                <InputGroup.Text id="basic-addon1">E-mail</InputGroup.Text>
+                <Form.Control
+                    type="email"
+                    value={userEmail}
+                    onChange={e=> setUserEmail(e.target.value)}
+                    placeholder="E-mail"
+                    aria-label="E-mail"
+                    aria-describedby="basic-addon1"
+                />
+            </InputGroup>
+
+            <InputGroup>
+                <InputGroup.Text>Password</InputGroup.Text>
+                <Form.Control
+                    type="password"
+                    value={password}
+                    onChange={e => setPassword(e.target.value)}
+                    placeholder="Password"
+                    aria-label="Password"
+                    aria-describedby="basic-addon1"
+                />
+            </InputGroup>
+            <div className="d-flex justify-content-end">
+                <Button type="submit" onClick={handleLogin} className="mt-5 w-25">Login </Button>
+            </div>
+
+        </Container>
+    );
 };
 
 export default LoginComponent;

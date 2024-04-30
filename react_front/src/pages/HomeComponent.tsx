@@ -30,7 +30,7 @@ const HomeComponent: React.FC = () => {
                 </Carousel>
             </div>
             <div className="w-100 bg-black p-5">
-                <h1 className="text-center text-white p-3">T-WEB-600-PAR_7, VOTRE EXPERT INFORMATIQUE, HIGH TECH!</h1>
+                <h1 className="text-center text-white p-3">EPI-TECH STORE, VOTRE EXPERT INFORMATIQUE, HIGH TECH!</h1>
                 <h1 className="text-center text-white p-3">NOS CATÉGORIES</h1>
                 <div className="d-flex flex-row flex-wrap justify-content-around align-items-center">
                     <a href="/pc-gamer">
@@ -52,7 +52,7 @@ const HomeComponent: React.FC = () => {
                 </div>
             </div>
             <div className="bg-white p-5" style={{margin: '0 auto', width: '80%'}}>
-                <h1 className="text-center p-3">Pour les passionnés de jeux, T-WEB-600-PAR_7 est votre escale incontournable pour les PC Gamer et accessoires adaptés.</h1>
+                <h1 className="text-center p-3">Pour les passionnés de jeux, Epi-Tech Store est votre escale incontournable pour les PC Gamer et accessoires adaptés.</h1>
                 <p className="text-center p-3">Explorez notre plateforme pour trouver le PC Gamer idéal qui transformera votre expérience ludique. Que vous recherchiez une configuration sur mesure, un modèle haut de gamme, une option abordable, ou une machine signée par des marques de renom telles que MSI, votre quête s'achèvera ici.</p>
                 <div className="video-carousel">
                     <video className="w-100" autoPlay={true} playsInline={true} muted>

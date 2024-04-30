@@ -34,7 +34,14 @@ function NavScrollExample() {
         <header className="top-0 bg-white shadow-lg bg-white" style={{ position: "sticky", zIndex: 99 }}>
             <Navbar expand="lg" className="p-4">
                 <Container fluid>
-                    <Navbar.Brand href="/">T-WEB-600-PAR_7</Navbar.Brand>
+                    <Navbar.Brand href="/">
+                        <img
+                        src="storelogo.png"
+                        width="250"
+                        height="100"
+                        alt="logo"
+                        />
+                    </Navbar.Brand>
                     <Navbar.Toggle aria-controls="navbarScroll" />
                     <Navbar.Collapse id="navbarScroll" style={{ justifyContent: 'center' }}>
 
@@ -51,7 +58,7 @@ function NavScrollExample() {
                         </Nav>
                     </Navbar.Collapse>
                     <Nav>
-                        <Nav.Link href="/login">Login</Nav.Link>
+                        <Nav.Link href="/login">S'identifier</Nav.Link>
                     </Nav>
                 </Container>
             </Navbar>

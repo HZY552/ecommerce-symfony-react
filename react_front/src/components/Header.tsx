@@ -7,7 +7,8 @@ import NavDropdown from 'react-bootstrap/NavDropdown';
 
 function Header() {
     return (
-        <header className="top-0 bg-white shadow-lg bg-white" style={{position: "sticky"}}>
+        // change header seach
+        <header className="top-0 bg-white shadow-lg bg-white" style={{position: "sticky", zIndex: 99}}>
             <Navbar expand="lg" className="p-4">
                 <Container fluid>
                     <Navbar.Brand href="/">T-WEB-600-PAR_7</Navbar.Brand>

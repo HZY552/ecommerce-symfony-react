@@ -10,6 +10,7 @@ const LoginComponent: React.FC = () => {
     }
 
     return (
+        // change style
         <div>
             <input type="text" value={userEmail} onChange={e => setUserEmail(e.target.value)} placeholder="Username" />
             <input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Password" />

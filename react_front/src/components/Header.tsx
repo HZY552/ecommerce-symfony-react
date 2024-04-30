@@ -7,6 +7,7 @@ import Nav from 'react-bootstrap/Nav';
 import Navbar from 'react-bootstrap/Navbar';
 import NavDropdown from 'react-bootstrap/NavDropdown';
 
+
 interface Subcategory {
     name: string;
 }
@@ -61,5 +62,6 @@ function NavScrollExample() {
         </header>
     );
 }
+
 
 export default NavScrollExample;

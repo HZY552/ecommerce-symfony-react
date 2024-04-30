@@ -5,7 +5,7 @@ import Nav from 'react-bootstrap/Nav';
 import Navbar from 'react-bootstrap/Navbar';
 import NavDropdown from 'react-bootstrap/NavDropdown';
 
-function NavScrollExample() {
+function Header() {
     return (
         <header className="top-0 bg-white shadow-lg bg-white" style={{position: "sticky"}}>
             <Navbar expand="lg" className="p-4">
@@ -33,4 +33,4 @@ function NavScrollExample() {
     );
 }
 
-export default NavScrollExample;
+export default Header;

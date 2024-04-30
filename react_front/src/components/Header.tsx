@@ -69,6 +69,7 @@ function NavScrollExample() {
                     ) : (
                         <Nav>
                             <Nav.Link href="/login">S'identifier</Nav.Link>
+                            <Nav.Link href="/register">Inscription</Nav.Link>
                         </Nav>
                     )}
                 </Container>

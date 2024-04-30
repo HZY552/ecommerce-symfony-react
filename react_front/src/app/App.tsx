@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import './App.css';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import Header from "../components/Header";
@@ -7,6 +7,8 @@ import HomeComponent from "../pages/HomeComponent";
 import LoginComponent from "../pages/LoginComponent";
 import UserProfileComponent from "../pages/UserProfileComponent";
 import ProtectedRoute from "../ProtectedRoute";
+import RegisterComponent from "../pages/RegisterComponent";
+import axios from "axios";
 
 const App: React.FC = () => {
 
@@ -16,6 +18,7 @@ const App: React.FC = () => {
             <Routes>
                 <Route path="/" element={<HomeComponent />} />
                 <Route path="/login" element={<LoginComponent />} />
+                <Route path="/register" element={<RegisterComponent />} />
                 <Route path="/user/profile" element={
                         <ProtectedRoute>
                             <UserProfileComponent/>

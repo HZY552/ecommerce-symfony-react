@@ -16,7 +16,7 @@ class CategoryController extends AbstractController
     {
         $this->entityManager = $entityManager;
     }
-    #[Route('/api/category/get_all_category', name: 'app_get_all_category')]
+    #[Route('/api/category/get_all_category', name: 'app_get_all_category',methods: ['GET'])]
     public function get_all_category(): Response
     {
         $categorys = $this->entityManager->getRepository(Category::class)->findAll();
@@ -32,11 +32,13 @@ class CategoryController extends AbstractController
 
             foreach ($category->getSubCategories() as $subcategory) {
                 $data_subcategory[] = [
+                    'id' => $subcategory->getId(),
                     'name' => $subcategory->getName(),
                 ];
             }
 
             $data[] = [
+                'id' => $category->getId(),
                 'name' => $category->getName(),
                 'subcategory' => $data_subcategory
             ];

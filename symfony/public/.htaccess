@@ -1,4 +1,6 @@
 <IfModule mod_rewrite.c>
+    Header set Access-Control-Allow-Origin "http://localhost:3000"
+
     RewriteEngine On
 
     # Allow Symfony to handle URI requests

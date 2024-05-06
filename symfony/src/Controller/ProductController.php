@@ -45,11 +45,9 @@ class ProductController extends AbstractController
         return new JsonResponse($product_data, Response::HTTP_OK);
     }
 
-    #[Route('/api/get_product_by_id', name: 'app_get_product_by_id',methods: ['GET'])]
-    public function get_product_by_id(Request $request): JsonResponse
+    #[Route('/api/product/get_product_by_id/{id}', name: 'app_get_product_by_id',methods: ['GET'])]
+    public function get_product_by_id(Request $request,$id): JsonResponse
     {
-        $id = $request->query->get('id', '');
-
         if (empty($id)) {
             return new JsonResponse(['message' => 'No product found'], Response::HTTP_NOT_FOUND);
         }

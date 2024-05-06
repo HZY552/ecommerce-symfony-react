@@ -43,7 +43,7 @@ security:
         - { path: ^/api/login, roles: PUBLIC_ACCESS }
         - { path: ^/api/register, roles: PUBLIC_ACCESS }
         - { path: ^/api/get_all_product, roles: PUBLIC_ACCESS }
-        - { path: ^/api/get_product_by_id, roles: PUBLIC_ACCESS }
+        - { path: ^/api/product/get_product_by_id, roles: PUBLIC_ACCESS }
         - { path: ^/api/get_product_by_key, roles: PUBLIC_ACCESS }
         - { path: ^/api/product/get_product_by_category, roles: PUBLIC_ACCESS }
         - { path: ^/api/product/get_product_by_subcategory, roles: PUBLIC_ACCESS }

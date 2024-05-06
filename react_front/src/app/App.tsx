@@ -8,7 +8,7 @@ import LoginComponent from "../pages/LoginComponent";
 import UserProfileComponent from "../pages/UserProfileComponent";
 import ProtectedRoute from "../ProtectedRoute";
 import RegisterComponent from "../pages/RegisterComponent";
-import axios from "axios";
+import CategoryComponent from "../components/CategoryComponents";
 
 const App: React.FC = () => {
 
@@ -24,6 +24,7 @@ const App: React.FC = () => {
                             <UserProfileComponent/>
                         </ProtectedRoute>
                     } />
+                <Route path="/category/:category/:subcategory" element={<CategoryComponent />}></Route>
             </Routes>
             <Footer />
         </Router>

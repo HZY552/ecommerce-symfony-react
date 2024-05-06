@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Entity\Category;
 use App\Entity\Product;
+use App\Entity\Subcategories;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -116,6 +117,33 @@ class ProductController extends AbstractController
 
         if (empty($product_data)) {
             return new JsonResponse(['message' => 'No category found with ' . $category], Response::HTTP_NOT_FOUND);
+        }
+
+        return new JsonResponse($product_data, Response::HTTP_OK);
+    }
+
+    #[Route('/api/product/get_product_by_subcategory/{subcategory}', name: 'app_get_product_by_subcategory',methods: ['GET'])]
+    public function get_product_by_subcategory($subcategory): JsonResponse
+    {
+
+        if (empty($subcategory)) {
+            return new JsonResponse(['message' => 'No category found'], Response::HTTP_NOT_FOUND);
+        }
+
+        $subcategory_entity = $this->entityManager->getRepository(Subcategories::class)->findOneBy(['name' => $subcategory]);
+
+        $products = $this->entityManager->getRepository(Product::class)->findBy(['subcategory' => $subcategory_entity]);
+
+        if (empty($products)) {
+            return new JsonResponse(['message' => 'No category found with ' . $subcategory], Response::HTTP_NOT_FOUND);
+        }
+
+        $product_data = [];
+
+        foreach ($products as $product) {
+            if ($product->isShowProduct()){
+                $product_data[] = $this->EntityToJson($product);
+            }
         }
 
         return new JsonResponse($product_data, Response::HTTP_OK);

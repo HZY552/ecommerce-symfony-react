@@ -42,3 +42,19 @@
   background-image: linear-gradient(to bottom, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 50px, transparent);
   padding: 1rem;
 }
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  color: black;
+  background: black;
+}
+
+.carousel-control-next{
+  height: 10%;
+  margin: auto;
+}
+
+.carousel-control-prev{
+  height: 10%;
+  margin: auto;
+}

@@ -5,6 +5,7 @@ import Nav from 'react-bootstrap/Nav';
 import Navbar from 'react-bootstrap/Navbar';
 import NavDropdown from 'react-bootstrap/NavDropdown';
 import { useAuth } from '../AuthProvider';
+import StoreMenu from "./StoreMenu";
 
 interface Subcategory {
     name: string;
@@ -54,7 +55,7 @@ function NavScrollExample() {
                             {categories.map(category => (
                                 <NavDropdown title={category.name} key={category.name}>
                                     {category.subcategory.map(sub => (
-                                        <NavDropdown.Item key={sub.name} href={`/${category.name}/${sub.name}`} className="p-3">
+                                        <NavDropdown.Item key={sub.name} href={`/category/${category.name}/${sub.name}`} className="p-3">
                                             {sub.name}
                                         </NavDropdown.Item>
                                     ))}
@@ -72,6 +73,7 @@ function NavScrollExample() {
                             <Nav.Link href="/register">Inscription</Nav.Link>
                         </Nav>
                     )}
+                    <StoreMenu></StoreMenu>
                 </Container>
             </Navbar>
         </header>

@@ -32,6 +32,10 @@ interface Product {
     subcategory: string;
 }
 
+interface Props {
+    products: Product[];
+}
+
 const HomeComponent: React.FC = () => {
     const maxLength = 50;
     const [categories, setCategories] = useState<Category[]>([]);
@@ -101,6 +105,74 @@ const HomeComponent: React.FC = () => {
         return text;
     };
 
+    const ProductCarousel: React.FC<Props> = ({ products }) => {
+        const [itemsPerSlide, setItemsPerSlide] = useState(3); // 默认每个 Carousel.Item 显示3个产品
+
+        useEffect(() => {
+            const handleResize = () => {
+                if (window.innerWidth >= 992) { // 大屏幕
+                    setItemsPerSlide(5);
+                } else if (window.innerWidth >= 768) { // 中屏幕
+                    setItemsPerSlide(3);
+                } else if (window.innerWidth >= 576) { // 小屏幕
+                    setItemsPerSlide(2);
+                } else { // 非常小的屏幕
+                    setItemsPerSlide(1);
+                }
+            };
+
+            window.addEventListener('resize', handleResize);
+            handleResize(); // 初始化时立即调用
+
+            return () => {
+                window.removeEventListener('resize', handleResize);
+            };
+        }, []);
+
+        const slides = [];
+        for (let i = 0; i < products.length; i += itemsPerSlide) {
+            const endSlice = Math.min(i + itemsPerSlide, products.length);
+            const items = products.slice(i, endSlice);
+            const actualItemsPerSlide = endSlice - i; // 实际数量可能小于 itemsPerSlide
+            slides.push(
+                <Carousel.Item key={i} className="p-5">
+                    <div className="d-flex justify-content-center">
+                        {items.map(product => (
+                            <a href={'/product/' + product.id} style={{
+                                width: `${100 / actualItemsPerSlide}%`, // 根据 actualItemsPerSlide 调整宽度
+                                flex: 'none',
+                                margin: '10px'
+                            }} key={product.id}>
+                                <Card>
+                                    <Card.Img variant="top" src={`https://localhost:8000/product_images/${product.image1}`}
+                                              style={{
+                                                  padding: '10px',
+                                                  maxHeight: '200px',
+                                                  margin: '0 auto',
+                                                  width: 'auto',
+                                              }}/>
+                                    <Card.Body className="d-flex flex-column gap-3 justify-content-end">
+                                        <Card.Title className='text-center p-2'>{product.name}</Card.Title>
+                                        <Button variant="primary">Add to the cart</Button>
+                                        <Alert variant='danger'>
+                                            {product.price}
+                                        </Alert>
+                                    </Card.Body>
+                                </Card>
+                            </a>
+                        ))}
+                    </div>
+                </Carousel.Item>
+            );
+        }
+
+        return (
+            <Carousel interval={null} indicators={true} nextLabel="" prevLabel="" style={{width: '80%', margin: '0 auto'}}>
+                {slides}
+            </Carousel>
+        );
+    };
+
     return (
         <main>
             <div>
@@ -132,19 +204,19 @@ const HomeComponent: React.FC = () => {
                 <h1 className="text-center text-white p-3">EPI-TECH STORE, VOTRE EXPERT INFORMATIQUE, HIGH TECH!</h1>
                 <h1 className="text-center text-white p-3">NOS CATÉGORIES</h1>
                 <div className="d-flex flex-row flex-wrap justify-content-around align-items-center">
-                    <a href="/pc-gamer">
+                    <a href="/category/PC%20GAMER/PC%20Gamer">
                         <img src="https://neone.fr/images/Pc_Gamer.png" style={{maxWidth: '300px'}} alt="pa gamer"/>
                         <p className="text-white text-center h3">PC GAMER</p>
                     </a>
-                    <a href="/composants">
+                    <a href="/category/COMPOSANTS/Processeurs">
                         <img src="https://neone.fr/images/composent.png" style={{maxWidth: '300px'}} alt="composants"/>
                         <p className="text-white text-center h3">Composants</p>
                     </a>
-                    <a href="/pc-portable">
+                    <a href="/category/PC%20PORTABLE/PC%20Portable">
                         <img src="https://neone.fr/images/PC_Portable.png" style={{maxWidth: '300px'}} alt="pc portable"/>
                         <p className="text-white text-center h3">PC Portable</p>
                     </a>
-                    <a href="/peripherique">
+                    <a href="/category/PÉRIPHÉRIQUES/Ecran%20PC">
                         <img src="https://neone.fr/images/PeRIPHeRIQUES.png" style={{maxWidth: '300px'}} alt="peripherique"/>
                         <p className="text-white text-center h3">Périphériques</p>
                     </a>
@@ -166,101 +238,28 @@ const HomeComponent: React.FC = () => {
                             {category.name === 'COMPOSANTS' && productsComposants.length > 0 ? ( // 检查 category.name 是否等于特定值
                                 <>
                                     <h1 className='text-center p-4'>{category.name}</h1>
-                                    <div className="d-flex flex-row justify-content-center align-items-center gap-3"
-                                         style={{overflow: 'hidden'}}>
-                                        {productsComposants.map(product => (
-                                            <Card style={{width: '18rem'}} key={product.id}>
-                                                <Card.Img variant="top" src={'https://localhost:8000/product_images/' + product.image1} style={{padding: '10px'}} />
-                                                <Card.Body className="d-flex flex-column gap-3">
-                                                    <Card.Title className='text-center p-2'>{product.name}</Card.Title>
-                                                    <a href={ '/COMPOSANTS/' + product.subcategory + "/" + product.name }>
-                                                        <Button variant="primary">Buy</Button>
-                                                    </a>
-                                                    <Alert key='danger' variant='danger'>
-                                                        {product.price}
-                                                    </Alert>
-                                                </Card.Body>
-                                            </Card>
-                                        ))}
-                                    </div>
+                                    <ProductCarousel products={productsComposants}></ProductCarousel>
                                 </>
                             ) : (
                                 category.name === 'PÉRIPHÉRIQUES' && productPeripherique.length > 0 ? (
                                     // 渲染其他类别的内容
                                     <>
                                         <h1 className='text-center p-4'>{category.name}</h1>
-                                        <div className="d-flex flex-row justify-content-center align-items-center gap-3"
-                                             style={{overflow: 'hidden'}}>
-                                            {productPeripherique.map(product => (
-                                                <Card style={{width: '18rem'}} key={product.id}>
-                                                    <Card.Img variant="top"
-                                                              src={'https://localhost:8000/product_images/' + product.image1}
-                                                              style={{padding: '10px'}}/>
-                                                    <Card.Body className="d-flex flex-column gap-3">
-                                                        <Card.Title
-                                                            className='text-center p-2'>{product.name}</Card.Title>
-                                                        <a href={ '/PÉRIPHÉRIQUES/' + product.subcategory + "/" + product.name }>
-                                                            <Button variant="primary">Buy</Button>
-                                                        </a>
-                                                        <Alert key='danger' variant='danger'>
-                                                            {product.price}
-                                                        </Alert>
-                                                    </Card.Body>
-                                                </Card>
-                                            ))}
-                                        </div>
+                                        <ProductCarousel products={productPeripherique}></ProductCarousel>
                                     </>
                                 ) : (
                                     category.name === 'PC GAMER' && productPcgamer.length > 0 ? (
                                         // 渲染其他类别的内容
                                         <>
                                             <h1 className='text-center p-4'>{category.name}</h1>
-                                            <div className="d-flex flex-row justify-content-center align-items-center gap-3"
-                                                 style={{overflow: 'hidden'}}>
-                                                {productPcgamer.map(product => (
-                                                    <Card style={{width: '18rem'}} key={product.id}>
-                                                        <Card.Img variant="top"
-                                                                  src={'https://localhost:8000/product_images/' + product.image1}
-                                                                  style={{padding: '10px'}}/>
-                                                        <Card.Body className="d-flex flex-column gap-3">
-                                                            <Card.Title
-                                                                className='text-center p-2'>{product.name}</Card.Title>
-                                                            <a href={ '/PC%20GAMER/PC%20Gamer/' + product.name } >
-                                                                <Button variant="primary">Buy</Button>
-                                                            </a>
-                                                            <Alert key='danger' variant='danger'>
-                                                                {product.price}
-                                                            </Alert>
-                                                        </Card.Body>
-                                                    </Card>
-                                                ))}
-                                            </div>
+                                            <ProductCarousel products={productPcgamer}></ProductCarousel>
                                         </>
                                     ) : (
                                         category.name === 'PC PORTABLE' && productPcportable.length > 0 ? (
                                             // 渲染其他类别的内容
                                             <>
                                                 <h1 className='text-center p-4'>{category.name}</h1>
-                                                <div className="d-flex flex-row justify-content-center align-items-center gap-3"
-                                                     style={{overflow: 'hidden'}}>
-                                                    {productPcportable.map(product => (
-                                                        <Card style={{width: '18rem'}} key={product.id}>
-                                                            <Card.Img variant="top"
-                                                                      src={'https://localhost:8000/product_images/' + product.image1}
-                                                                      style={{padding: '10px'}}/>
-                                                            <Card.Body className="d-flex flex-column gap-3">
-                                                                <Card.Title
-                                                                    className='text-center p-2'>{product.name}</Card.Title>
-                                                                <a href={ '/PC%20PORTABLE/PC%20Portable' + product.name }>
-                                                                    <Button variant="primary">Buy</Button>
-                                                                </a>
-                                                                <Alert key='danger' variant='danger'>
-                                                                    {product.price}
-                                                                </Alert>
-                                                            </Card.Body>
-                                                        </Card>
-                                                    ))}
-                                                </div>
+                                                <ProductCarousel products={productPcportable}></ProductCarousel>
                                             </>
                                         ) : (
                                             <p></p>

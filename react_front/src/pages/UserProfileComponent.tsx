@@ -3,45 +3,23 @@ import Container from "react-bootstrap/Container";
 import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 import {ListGroup} from "react-bootstrap";
+import ProfileComponents from "../components/ProfileComponents";
+import {useParams} from "react-router-dom";
 
 const UserProfileComponent: React.FC = () => {
-
+    const { options } = useParams<{options: string}>();
     return (
-        <div>
-            <h2 className="text-center mt-5 mb-5">User Profile</h2>
-            <Container className="p-3">
-                <Row>
-                    <Col>
-                        <ListGroup as="ul">
-                            <a href="/user/profile">
-                                <ListGroup.Item as="li" active>
-                                    Profile
-                                </ListGroup.Item>
-                            </a>
-                            <a href="/user/changePassword">
-                                <ListGroup.Item as="li">
-                                    Change Password
-                                </ListGroup.Item>
-                            </a>
-                            <a href="/user/changePassword">
-                                <ListGroup.Item as="li">
-                                    Commandes
-                                </ListGroup.Item>
-                            </a>
-                            <a href="/user/changePassword">
-                                <ListGroup.Item as="li">
-                                    Facture
-                                </ListGroup.Item>
-                            </a>
-                        </ListGroup>
-                    </Col>
-                    <Col xs={9}>
-
-                    </Col>
-                </Row>
-            </Container>
+        <div className="d-flex flex-column p-3 mt-5 mb-5">
+            {options === "profile" ? (
+                    <ProfileComponents></ProfileComponents>
+                ) :
+                ( options === "change_password" ? (
+                        <p>change_password</p>
+                    ) :
+                    (
+                        <p>null</p>
+                    ))}
         </div>
-
     );
 };
 

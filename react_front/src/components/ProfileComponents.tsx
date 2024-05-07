@@ -28,9 +28,9 @@ const ProfileComponents = () => {
             axios.get<User>(`https://localhost:8000/api/user/get_user_profile`, {
                 headers: {
                     Accept: 'application/json',
-                    'Authorization': `Bearer ${token}`
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
                 }
-
             }).then(response => {
                 setUser(response.data);
             }).catch(error => {
@@ -44,22 +44,28 @@ const ProfileComponents = () => {
 
 
 
-    useEffect(() =>{
+    useEffect(() => {
+        // Define the function that handles the keydown event
         const handleKeyUpdate = (event: KeyboardEvent) => {
             if (event.key === "Enter") {
                 console.log('Enter pressed');
                 handleSave();
             }
         };
+
+        // Add the event listener to the document
         document.addEventListener('keydown', handleKeyUpdate);
+
+        // Return a cleanup function that will remove the event listener
         return () => {
             document.removeEventListener('keydown', handleKeyUpdate);
         };
-    }, []);
+    }, );
+
+
 
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = event.target;
-
         // Mettre à jour l'état en utilisant la fonction de mise à jour
         setUser((prevState) => ({
             ...prevState, // Conserve les propriétés actuelles
@@ -70,7 +76,6 @@ const ProfileComponents = () => {
     const handleSave = () => {
         const token = localStorage.getItem('token');
         if (token) {
-            console.log("Sending data:", user);
             axios.put('https://localhost:8000/api/user/update', user, {
                 headers: {
                     Accept: 'application/json',
@@ -79,7 +84,7 @@ const ProfileComponents = () => {
                 }
             }).then(response => {
                 setUser(response.data);
-                console.log("Profile updated", response.data);
+                console.log("Profile updated");
             }).catch(error => {
                 console.error('Update error!', error);
             });

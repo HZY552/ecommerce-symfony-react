@@ -6,7 +6,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 
 # 安装依赖
-RUN npm install
+RUN npm install && npm update
 
 # 复制剩余的项目文件
 COPY . .

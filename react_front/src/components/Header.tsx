@@ -75,6 +75,8 @@ function NavScrollExample() {
                                 <Dropdown.Item eventKey="2" href="/user/change_password">Change Password</Dropdown.Item>
                                 <Dropdown.Item eventKey="3" href="/user/commandes">Commandes</Dropdown.Item>
                                 <Dropdown.Item eventKey="4" href="/user/factures">Factures</Dropdown.Item>
+                                <Dropdown.Item eventKey="4" href="/user/factures">Déconnexion</Dropdown.Item>
+
                             </DropdownButton>
                         </Nav>
                     ) : (

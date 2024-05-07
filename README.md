@@ -11,9 +11,11 @@ npm run build
 Run In Syfmony folder
 
 ```bash
+symfony server:ca:install
 composer install
 composer update
 php bin/console cache:clear
+
 ```
 
 ## Run Docker 

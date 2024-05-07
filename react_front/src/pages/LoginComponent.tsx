@@ -50,7 +50,7 @@ interface token {
             document.removeEventListener('keydown', handleKeylogin);
         };
 
-    }, []); // [] signifie que l'effet ne se déclenche qu'une seule fois
+    }, ); // [] signifie que l'effet ne se déclenche qu'une seule fois
 
     return (
         // change style

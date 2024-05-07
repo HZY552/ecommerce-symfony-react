@@ -9,6 +9,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Bundle\SecurityBundle\Security;
 use App\Entity\User;
 
 class ApiUserController extends AbstractController
@@ -20,14 +21,16 @@ class ApiUserController extends AbstractController
         $this->entityManager = $entityManager;
     }
 
-    #[Route('/api/user/{user_email}', name: 'app_api_user', methods: ['GET'])]
-    public function get_user(Request $request,$user_email): JsonResponse
+    #[Route('/api/user/get_user_profile', name: 'app_api_user', methods: ['GET'])]
+    public function get_user(Request $request, Security $security): JsonResponse
     {
-        if(empty($user_email)){
+        $user = $security->getUser();
+
+        if(empty($user)){
             return new JsonResponse(['error'=>'404'], Response::HTTP_BAD_REQUEST);
         }
 
-        $user = $this->entityManager->getRepository(User::class)->findOneBy(['email' => $user_email]);
+        $user = $this->entityManager->getRepository(User::class)->findOneBy(['email' => $user->getUserIdentifier()]);
 
         if (!empty($user)){
             $user_info = [
@@ -69,9 +72,11 @@ class ApiUserController extends AbstractController
         }
     }
 
-    #[Route('/api/user/update', name: 'app_api_user_update', methods: ['UPDATE'])]
-    public function update_user(Request $request): JsonResponse
+    #[Route('/api/user/update', name: 'app_api_user_update', methods: ['PUT'])]
+    public function update_user(Request $request, Security $security): JsonResponse
     {
+        $user = $security->getUser();
+
         $payload = json_decode($request->getContent(), true);
 
         // Extract and validate each field individually

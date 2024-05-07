@@ -20,13 +20,12 @@ const ProfileComponents = () => {
         phone: '',
         address: ''
     }); // 使用 User 类型初始化状态
-    const user_email_token  = localStorage.getItem('email');
-
 
     useEffect(() => {
+
         const token = localStorage.getItem('token'); // 获取 token
         if (token) {
-            axios.get<User>(`https://localhost:8000/api/user/${user_email_token}`, {
+            axios.get<User>(`https://localhost:8000/api/user/get_user_profile`, {
                 headers: {
                     Accept: 'application/json',
                     'Authorization': `Bearer ${token}`
@@ -36,11 +35,26 @@ const ProfileComponents = () => {
                 setUser(response.data);
             }).catch(error => {
                 console.error('There was an error!', error);
-                console.log('email here',user.email);
             });
         } else {
             console.log('No token found');
         }
+
+    }, []);
+
+
+
+    useEffect(() =>{
+        const handleKeyUpdate = (event: KeyboardEvent) => {
+            if (event.key === "Enter") {
+                console.log('Enter pressed');
+                handleSave();
+            }
+        };
+        document.addEventListener('keydown', handleKeyUpdate);
+        return () => {
+            document.removeEventListener('keydown', handleKeyUpdate);
+        };
     }, []);
 
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -56,16 +70,21 @@ const ProfileComponents = () => {
     const handleSave = () => {
         const token = localStorage.getItem('token');
         if (token) {
-            axios.post('https://localhost:8000/api/user/update', user, {
+            console.log("Sending data:", user);
+            axios.put('https://localhost:8000/api/user/update', user, {
                 headers: {
                     Accept: 'application/json',
-                    'Authorization': `Bearer ${token}`
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
                 }
             }).then(response => {
+                setUser(response.data);
                 console.log("Profile updated", response.data);
             }).catch(error => {
                 console.error('Update error!', error);
             });
+            console.log("Sending data:", user);
+
         }else {
             console.log("No token available for authorization.");
         }

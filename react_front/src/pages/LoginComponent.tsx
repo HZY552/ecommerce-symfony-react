@@ -30,7 +30,6 @@ interface token {
                 if (response.data.token !== null && response.data.token !== undefined && response.data.token !== ' ' && response.data.token !== ''){
                     setToken(response.data.token);
                     localStorage.setItem('token', response.data.token);
-                    localStorage.setItem('email', userEmail);
                     window.location.href = "/";
                 }
             }).catch(error => {
@@ -39,19 +38,19 @@ interface token {
         }
 
     useEffect(() => {
-        const handleKeyDown = (event: KeyboardEvent) => {
+        const handleKeylogin = (event: KeyboardEvent) => {
             if (event.key === 'Enter') {
                 handleLogin(); // Appelle la fonction de connexion
             }
         };
 
-        document.addEventListener('keydown', handleKeyDown);
+        document.addEventListener('keydown', handleKeylogin);
 
         return () => {
-            document.removeEventListener('keydown', handleKeyDown);
+            document.removeEventListener('keydown', handleKeylogin);
         };
 
-    }, ); // [] signifie que l'effet ne se déclenche qu'une seule fois
+    }, []); // [] signifie que l'effet ne se déclenche qu'une seule fois
 
     return (
         // change style

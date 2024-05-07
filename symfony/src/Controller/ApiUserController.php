@@ -68,4 +68,53 @@ class ApiUserController extends AbstractController
             return new JsonResponse(['message' => 'User not found'], Response::HTTP_NOT_FOUND);
         }
     }
+
+    #[Route('/api/user/update', name: 'app_api_user_update', methods: ['UPDATE'])]
+    public function update_user(Request $request): JsonResponse
+    {
+        $payload = json_decode($request->getContent(), true);
+
+        // Extract and validate each field individually
+        $userEmail = $payload['email'] ?? null;
+        $firstName = $payload['firstName'] ?? null;
+        $lastName = $payload['lastName'] ?? null;
+        $phone = $payload['phone'] ?? null;
+        $address = $payload['address'] ?? null;
+
+        if (!$userEmail) {
+            return new JsonResponse(['message' => 'Email is required'], Response::HTTP_BAD_REQUEST);
+        }
+
+        try {
+            $user = $this->entityManager->getRepository(User::class)->findOneBy(['email' => $userEmail]);
+
+            if (!$user) {
+                return new JsonResponse(['message' => 'User not found'], Response::HTTP_NOT_FOUND);
+            }
+
+            // Update user data, but only if each field is non-null
+            if ($firstName) $user->setFirstName($firstName);
+            if ($lastName) $user->setLastName($lastName);
+            if ($phone) $user->setPhone($phone);
+            if ($address) $user->setAddress($address);
+
+            // Persist and flush changes to the database
+            $this->entityManager->persist($user);
+            $this->entityManager->flush();
+
+            // Return updated user information
+            return new JsonResponse([
+                'id' => $user->getId(),
+                'email' => $user->getEmail(),
+                'roles' => $user->getRoles(),
+                'firstName' => $user->getFirstName(),
+                'lastName' => $user->getLastName(),
+                'phone' => $user->getPhone(),
+                'address' => $user->getAddress(),
+            ]);
+        } catch (\Exception $e) {
+            return new JsonResponse(['message' => 'Server error: ' . $e->getMessage()], Response::HTTP_INTERNAL_SERVER_ERROR);
+        }
+
+    }
 }

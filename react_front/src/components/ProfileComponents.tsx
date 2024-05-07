@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
+import {useParams} from "react-router-dom";
 
 interface User {
     firstName: string;
@@ -19,19 +20,23 @@ const ProfileComponents = () => {
         phone: '',
         address: ''
     }); // 使用 User 类型初始化状态
+    const user_email_token  = localStorage.getItem('email');
+
 
     useEffect(() => {
         const token = localStorage.getItem('token'); // 获取 token
         if (token) {
-            axios.get<User>('https://localhost:8000/api/user/redacted@example.com', {
+            axios.get<User>(`https://localhost:8000/api/user/${user_email_token}`, {
                 headers: {
                     Accept: 'application/json',
                     'Authorization': `Bearer ${token}`
                 }
+
             }).then(response => {
                 setUser(response.data);
             }).catch(error => {
                 console.error('There was an error!', error);
+                console.log('email here',user.email);
             });
         } else {
             console.log('No token found');
@@ -40,9 +45,11 @@ const ProfileComponents = () => {
 
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = event.target;
-        setUser(prevState => ({
-            ...prevState,
-            [name]: value
+
+        // Mettre à jour l'état en utilisant la fonction de mise à jour
+        setUser((prevState) => ({
+            ...prevState, // Conserve les propriétés actuelles
+            [name]: value, // Met à jour uniquement le champ modifié
         }));
     };
 
@@ -51,6 +58,7 @@ const ProfileComponents = () => {
         if (token) {
             axios.post('https://localhost:8000/api/user/update', user, {
                 headers: {
+                    Accept: 'application/json',
                     'Authorization': `Bearer ${token}`
                 }
             }).then(response => {
@@ -58,6 +66,8 @@ const ProfileComponents = () => {
             }).catch(error => {
                 console.error('Update error!', error);
             });
+        }else {
+            console.log("No token available for authorization.");
         }
     };
 
@@ -67,7 +77,6 @@ const ProfileComponents = () => {
                 <Form.Label>Email address</Form.Label>
                 <Form.Control
                     type="email"
-                    placeholder="name@example.com"
                     value={user.email}
                     name="email"
                     disabled={true}

@@ -67,6 +67,5 @@ class ApiUserController extends AbstractController
         }else{
             return new JsonResponse(['message' => 'User not found'], Response::HTTP_NOT_FOUND);
         }
-
     }
 }

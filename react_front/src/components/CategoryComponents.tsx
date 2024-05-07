@@ -62,7 +62,7 @@ const CategoryComponent = () => {
                                     <Alert variant='danger'>
                                         {product.price}
                                     </Alert>
-                                    <Button variant="primary">Add to the cart</Button>
+                                    <Button variant="primary">Show Plus</Button>
                                 </Card.Body>
                             </Card>
                         </a>

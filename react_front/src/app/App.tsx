@@ -10,6 +10,7 @@ import ProtectedRoute from "../ProtectedRoute";
 import RegisterComponent from "../pages/RegisterComponent";
 import CategoryComponent from "../components/CategoryComponents";
 import ProductComponent from "../components/ProductComponents";
+import CommandeComponent from "../pages/CommandeComponent";
 
 const App: React.FC = () => {
 
@@ -27,6 +28,11 @@ const App: React.FC = () => {
                     } />
                 <Route path="/category/:category/:subcategory" element={<CategoryComponent />}></Route>
                 <Route path="/product/:product_id" element={<ProductComponent />}></Route>
+                <Route path="/commande" element={
+                    <ProtectedRoute>
+                        <CommandeComponent/>
+                    </ProtectedRoute>
+                } />
             </Routes>
             <Footer />
         </Router>

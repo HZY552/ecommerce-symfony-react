@@ -1,10 +1,13 @@
-import React, {useEffect, useState} from 'react';
+import React, {useCallback, useEffect, useState} from 'react';
 import Carousel from 'react-bootstrap/Carousel';
 import axios from "axios";
 import Card from 'react-bootstrap/Card';
 import Button from 'react-bootstrap/Button';
 import {Simulate} from "react-dom/test-utils";
 import Alert from 'react-bootstrap/Alert';
+import { useProducts} from "../ProductContext";
+import { debounce } from 'lodash';
+
 import error = Simulate.error;
 
 interface Subcategory {
@@ -30,6 +33,7 @@ interface Product {
     marquee: string;
     category: string;
     subcategory: string;
+    quantity: number;  // 添加数量属性
 }
 
 interface Props {
@@ -43,6 +47,20 @@ const HomeComponent: React.FC = () => {
     const [productPeripherique, setPeripheriqueComposants] = useState<Product[]>([]);
     const [productPcgamer, setproductPcgamer] = useState<Product[]>([]);
     const [productPcportable, setproductPcportable] = useState<Product[]>([]);
+
+    const { state, dispatch } = useProducts();
+
+    const debouncedAddProduct = useCallback(debounce((product: Product) => {
+        dispatch({ type: "ADD_PRODUCT", payload: product });
+    }, 300), []);
+
+    const addProduct = useCallback((product: Product) => {
+        debouncedAddProduct(product);
+    }, []);
+
+    const removeProduct = (id: string) => {
+        dispatch({ type: "REMOVE_PRODUCT", payload: id });
+    };
 
     useEffect(() => {
         axios.get('https://localhost:8000/api/category/get_all_category',{
@@ -144,7 +162,8 @@ const HomeComponent: React.FC = () => {
                                 margin: '10px'
                             }} key={product.id}>
                                 <Card>
-                                    <Card.Img variant="top" src={`https://localhost:8000/product_images/${product.image1}`}
+                                    <Card.Img variant="top"
+                                              src={`https://localhost:8000/product_images/${product.image1}`}
                                               style={{
                                                   padding: '10px',
                                                   maxHeight: '200px',
@@ -153,7 +172,7 @@ const HomeComponent: React.FC = () => {
                                               }}/>
                                     <Card.Body className="d-flex flex-column gap-3 justify-content-end">
                                         <Card.Title className='text-center p-2'>{product.name}</Card.Title>
-                                        <Button variant="primary">Add to the cart</Button>
+                                        <Button variant="primary">Show Plus</Button>
                                         <Alert variant='danger'>
                                             {product.price}
                                         </Alert>
@@ -167,7 +186,8 @@ const HomeComponent: React.FC = () => {
         }
 
         return (
-            <Carousel interval={null} indicators={true} nextLabel="" prevLabel="" style={{width: '80%', margin: '0 auto'}}>
+            <Carousel interval={null} indicators={true} nextLabel="" prevLabel=""
+                      style={{width: '80%', margin: '0 auto'}}>
                 {slides}
             </Carousel>
         );
@@ -201,7 +221,7 @@ const HomeComponent: React.FC = () => {
                 </Carousel>
             </div>
             <div className="w-100 bg-black p-5">
-                <h1 className="text-center text-white p-3">EPI-TECH STORE, VOTRE EXPERT INFORMATIQUE, HIGH TECH!</h1>
+            <h1 className="text-center text-white p-3">EPI-TECH STORE, VOTRE EXPERT INFORMATIQUE, HIGH TECH!</h1>
                 <h1 className="text-center text-white p-3">NOS CATÉGORIES</h1>
                 <div className="d-flex flex-row flex-wrap justify-content-around align-items-center">
                     <a href="/category/PC%20GAMER/PC%20Gamer">

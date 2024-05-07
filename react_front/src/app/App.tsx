@@ -20,7 +20,7 @@ const App: React.FC = () => {
                 <Route path="/" element={<HomeComponent />} />
                 <Route path="/login" element={<LoginComponent />} />
                 <Route path="/register" element={<RegisterComponent />} />
-                <Route path="/user/profile" element={
+                <Route path="/user/:options" element={
                         <ProtectedRoute>
                             <UserProfileComponent/>
                         </ProtectedRoute>

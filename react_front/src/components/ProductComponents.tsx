@@ -1,10 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, {useState, useEffect, useCallback} from 'react';
 import axios from 'axios';
 import { useParams } from 'react-router-dom';
 import Carousel from "react-bootstrap/Carousel";
 import { Image } from "react-bootstrap";
 import Alert from "react-bootstrap/Alert";
 import Button from "react-bootstrap/Button";
+import { debounce } from 'lodash';
+import { useProducts} from "../ProductContext";
 
 interface Product {
     id: string;
@@ -19,11 +21,22 @@ interface Product {
     marquee: string;
     category: string;
     subcategory: string;
+    quantity: number;
 }
 
 const ProductComponent = () => {
     const [product, setProduct] = useState<Product>();
     const { product_id } = useParams<{ product_id: string }>();
+
+    const { state, dispatch } = useProducts();
+
+    const addProduct = useCallback((product: Product) => {
+        dispatch({ type: "ADD_PRODUCT", payload: product });
+    }, []);
+
+    const removeProduct = (id: string) => {
+        dispatch({ type: "REMOVE_PRODUCT", payload: id });
+    };
 
     useEffect(() => {
         axios.get<Product>(`https://localhost:8000/api/product/get_product_by_id/${product_id}`,{
@@ -75,7 +88,7 @@ const ProductComponent = () => {
                         <Alert variant='danger'>
                             {product?.price}
                         </Alert>
-                        <Button variant="primary">Add to the cart</Button>
+                        <Button variant="primary" onClick={(e) => { product && addProduct(product); }}>Add to the cart</Button>
                     </div>
                 </div>
             </div>

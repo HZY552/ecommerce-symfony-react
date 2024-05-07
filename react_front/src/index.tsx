@@ -5,15 +5,18 @@ import App from './app/App';
 import reportWebVitals from './app/reportWebVitals';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { AuthProvider } from './AuthProvider';
+import { ProductProvider } from "./ProductContext";
 
 const root = ReactDOM.createRoot(
     document.getElementById('root') as HTMLElement
 );
 root.render(
     <React.StrictMode>
-        <AuthProvider>
-            <App />
-        </AuthProvider>
+        <ProductProvider>
+            <AuthProvider>
+                <App />
+            </AuthProvider>
+        </ProductProvider>
     </React.StrictMode>
 );
 

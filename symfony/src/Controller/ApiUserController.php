@@ -20,11 +20,9 @@ class ApiUserController extends AbstractController
         $this->entityManager = $entityManager;
     }
 
-    #[Route('/api/user', name: 'app_api_user', methods: ['GET'])]
-    public function get_user(Request $request): JsonResponse
+    #[Route('/api/user/{user_email}', name: 'app_api_user', methods: ['GET'])]
+    public function get_user(Request $request,$user_email): JsonResponse
     {
-        $user_email = $request->get('email');
-
         if(empty($user_email)){
             return new JsonResponse(['error'=>'404'], Response::HTTP_BAD_REQUEST);
         }
@@ -42,7 +40,7 @@ class ApiUserController extends AbstractController
                 'address' => $user->getAddress(),
             ];
 
-            return new JsonResponse(['user'=>$user_info]);
+            return new JsonResponse($user_info);
         }else{
             return new JsonResponse(['message' => 'User not found'], Response::HTTP_NOT_FOUND);
         }
@@ -65,7 +63,6 @@ class ApiUserController extends AbstractController
 
             $this->entityManager->persist($user);
             $this->entityManager->flush();
-
             return new JsonResponse(["message"=>"Password Changed"]);
         }else{
             return new JsonResponse(['message' => 'User not found'], Response::HTTP_NOT_FOUND);

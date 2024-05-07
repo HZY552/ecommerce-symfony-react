@@ -6,6 +6,7 @@ import Navbar from 'react-bootstrap/Navbar';
 import NavDropdown from 'react-bootstrap/NavDropdown';
 import { useAuth } from '../AuthProvider';
 import StoreMenu from "./StoreMenu";
+import {ButtonGroup, Dropdown, DropdownButton} from "react-bootstrap";
 
 interface Subcategory {
     name: string;
@@ -65,7 +66,16 @@ function NavScrollExample() {
                     </Navbar.Collapse>
                     {token ? (
                         <Nav>
-                            <Nav.Link href="/user/profile">Profile</Nav.Link>
+                            <DropdownButton
+                                as={ButtonGroup}
+                                title="User"
+                                id="bg-vertical-dropdown-1"
+                            >
+                                <Dropdown.Item eventKey="1" href="/user/profile">Profile</Dropdown.Item>
+                                <Dropdown.Item eventKey="2" href="/user/change_password">Change Password</Dropdown.Item>
+                                <Dropdown.Item eventKey="3" href="/user/commandes">Commandes</Dropdown.Item>
+                                <Dropdown.Item eventKey="4" href="/user/factures">Factures</Dropdown.Item>
+                            </DropdownButton>
                         </Nav>
                     ) : (
                         <Nav>

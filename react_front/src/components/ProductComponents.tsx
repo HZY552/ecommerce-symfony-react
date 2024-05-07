@@ -55,18 +55,18 @@ const ProductComponent = () => {
         <div className="d-flex flex-column">
             <h1 className="text-center mt-5">{product?.name}</h1>
             <div className="d-flex flex-row justify-content-center align-items-center gap-5 mt-5 w-75 m-auto">
-                <Carousel slide={false}>
+                <Carousel slide={false} style={{maxWidth: "50%"}}>
                     <Carousel.Item>
-                        <Image src={`https://localhost:8000/product_images/${product?.image1}`} />
+                        <Image src={`https://localhost:8000/product_images/${product?.image1}`} className="w-100"/>
                     </Carousel.Item>
                     <Carousel.Item>
-                        <Image src={`https://localhost:8000/product_images/${product?.image2}`} />
+                        <Image src={`https://localhost:8000/product_images/${product?.image2}`} className="w-100"/>
                     </Carousel.Item>
                     <Carousel.Item>
-                        <Image src={`https://localhost:8000/product_images/${product?.image3}`} />
+                        <Image src={`https://localhost:8000/product_images/${product?.image3}`} className="w-100"/>
                     </Carousel.Item>
                     <Carousel.Item>
-                        <Image src={`https://localhost:8000/product_images/${product?.image4}`} />
+                        <Image src={`https://localhost:8000/product_images/${product?.image4}`} className="w-100"/>
                     </Carousel.Item>
                 </Carousel>
                 <div className="d-flex flex-column justify-content-center align-items-center">

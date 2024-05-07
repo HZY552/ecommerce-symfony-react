@@ -11,6 +11,7 @@ import RegisterComponent from "../pages/RegisterComponent";
 import CategoryComponent from "../components/CategoryComponents";
 import ProductComponent from "../components/ProductComponents";
 import CommandeComponent from "../pages/CommandeComponent";
+import PaymentComponent from "../pages/PaymentComponent";
 
 const App: React.FC = () => {
 
@@ -31,6 +32,11 @@ const App: React.FC = () => {
                 <Route path="/commande" element={
                     <ProtectedRoute>
                         <CommandeComponent/>
+                    </ProtectedRoute>
+                } />
+                <Route path="/payment" element={
+                    <ProtectedRoute>
+                        <PaymentComponent/>
                     </ProtectedRoute>
                 } />
             </Routes>

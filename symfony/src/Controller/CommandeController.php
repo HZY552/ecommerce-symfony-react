@@ -64,11 +64,12 @@ class CommandeController extends AbstractController
         return new JsonResponse(['message' => 'Delete commande Success!'], Response::HTTP_OK);
     }
 
-    #[Route('/api/add_commande', name: 'app_add_commande', methods: ['POST'])]
+    #[Route('/api/commande/add_commande', name: 'app_add_commande', methods: ['POST'])]
     public function add_commande(Request $request): JsonResponse
     {
         $payload = json_decode($request->getContent(), true);
         $product_id = $payload['product_id'];
+        $product_qte = $payload['products_qte'];
 
         if (empty($product_id)){
             return new JsonResponse(['message' => 'Products not found'], Response::HTTP_NOT_FOUND);
@@ -81,6 +82,8 @@ class CommandeController extends AbstractController
         foreach ($product_id as $id){
             $commande->addListProduct($this->entityManager->getRepository(Product::class)->find($id));
         }
+
+        $commande->setProductsQte($product_qte);
 
         $commande->setDeleteCommande(false);
         $this->entityManager->persist($commande);

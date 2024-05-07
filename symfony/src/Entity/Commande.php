@@ -31,6 +31,9 @@ class Commande
     #[ORM\Column]
     private ?bool $delete_commande = null;
 
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $products_qte = null;
+
     public function __construct()
     {
         $this->list_product = new ArrayCollection();
@@ -102,6 +105,18 @@ class Commande
     public function setDeleteCommande(bool $delete_commande): static
     {
         $this->delete_commande = $delete_commande;
+
+        return $this;
+    }
+
+    public function getProductsQte(): ?string
+    {
+        return $this->products_qte;
+    }
+
+    public function setProductsQte(?string $products_qte): static
+    {
+        $this->products_qte = $products_qte;
 
         return $this;
     }

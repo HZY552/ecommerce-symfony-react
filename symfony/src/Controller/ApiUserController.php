@@ -3,6 +3,10 @@
 namespace App\Controller;
 
 use Doctrine\ORM\EntityManagerInterface;
+use Lexik\Bundle\JWTAuthenticationBundle\Encoder\JWTEncoderInterface;
+use Lexik\Bundle\JWTAuthenticationBundle\Exception\JWTDecodeFailureException;
+use Lexik\Bundle\JWTAuthenticationBundle\Services\JWTTokenManagerInterface;
+use Namshi\JOSE\JWT;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -45,6 +49,27 @@ class ApiUserController extends AbstractController
             return new JsonResponse(['message' => 'User not found'], Response::HTTP_NOT_FOUND);
         }
     }
+
+    #[Route('/api/user/check/check_user', name: 'app_api_check_user', methods: ['GET'])]
+    public function check_user(Request $request,JWTEncoderInterface $jwtManager)
+    {
+        $token = $request->headers->get('Authorization','');
+        $token = str_replace('Bearer ', '', $token);
+
+        try{
+            $decodeed = $jwtManager->decode($token);
+
+            if (!$decodeed) {
+                return new JsonResponse(['message' => 'Invalid token'], Response::HTTP_UNAUTHORIZED);
+            }
+
+            return new Response('Token is valid', Response::HTTP_OK);
+
+        }catch (JWTDecodeFailureException $e){
+            return new JsonResponse(['error'=>'404'], Response::HTTP_NOT_FOUND);
+        }
+    }
+
 
     #[Route('/api/user/change_password', name: 'app_api_user_change_password', methods: ['POST'])]
     public function user_change_password(Request $request,UserPasswordHasherInterface $userPasswordHasher): JsonResponse

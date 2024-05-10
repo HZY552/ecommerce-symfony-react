@@ -85,6 +85,9 @@ const CommandeComponent: React.FC = () => {
                     window.location.href = "/payment";
             }).catch(error => {
                 console.log(error);
+                if (error.response && error.response.status === 401) {
+                    window.location.href = "/login";
+                }
             })
         }
     }

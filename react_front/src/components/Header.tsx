@@ -35,7 +35,10 @@ function NavScrollExample() {
             });
     }, []);
 
-
+    const clear_token = () =>{
+        localStorage.removeItem('token');
+        window.location.reload();
+    }
 
     return (
         <header className="top-0 bg-white shadow-lg bg-white" style={{ position: "sticky", zIndex: 99 }}>
@@ -75,6 +78,7 @@ function NavScrollExample() {
                                 <Dropdown.Item eventKey="2" href="/user/change_password">Change Password</Dropdown.Item>
                                 <Dropdown.Item eventKey="3" href="/user/commandes">Commandes</Dropdown.Item>
                                 <Dropdown.Item eventKey="4" href="/user/factures">Factures</Dropdown.Item>
+                                <Dropdown.Item eventKey="5" onClick={clear_token}>LogOut</Dropdown.Item>
                             </DropdownButton>
                         </Nav>
                     ) : (

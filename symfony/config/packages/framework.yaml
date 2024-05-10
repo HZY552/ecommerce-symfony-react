@@ -8,6 +8,10 @@ framework:
 
     #esi: true
     #fragments: true
+    http_client:
+        default_options:
+            verify_peer: true
+            cafile: '%kernel.project_dir%/config/ssl/server.crt'
 
 when@test:
     framework:

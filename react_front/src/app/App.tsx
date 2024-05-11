@@ -12,6 +12,10 @@ import CategoryComponent from "../components/CategoryComponents";
 import ProductComponent from "../components/ProductComponents";
 import CommandeComponent from "../pages/CommandeComponent";
 import PaymentComponent from "../pages/PaymentComponent";
+import {loadStripe} from "@stripe/stripe-js";
+import {Elements} from "@stripe/react-stripe-js";
+
+const stripePromise = loadStripe('pk_test_REDACTED');
 
 const App: React.FC = () => {
 
@@ -36,7 +40,9 @@ const App: React.FC = () => {
                 } />
                 <Route path="/payment" element={
                     <ProtectedRoute>
-                        <PaymentComponent/>
+                        <Elements stripe={stripePromise}>
+                            <PaymentComponent />
+                        </Elements>
                     </ProtectedRoute>
                 } />
             </Routes>

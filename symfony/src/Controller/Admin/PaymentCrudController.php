@@ -24,7 +24,13 @@ class PaymentCrudController extends AbstractCrudController
         return [
             IdField::new('id')->onlyOnIndex(),
             AssociationField::new('commande_id'),
+            TextField::new('paymentMethodId'),
             TextField::new('price_total'),
+            TextField::new('city'),
+            TextField::new('phone'),
+            TextField::new('postal_code'),
+            TextField::new('line1'),
+            TextField::new('country'),
             IntegerField::new('status'),
             BooleanField::new('delete_payment'),
         ];

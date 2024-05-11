@@ -20,11 +20,9 @@ class CommandeController extends AbstractController
     {
         $this->entityManager = $entityManager;
     }
-    #[Route('/api/get_commande', name: 'app_get_commande', methods: ['GET'])]
-    public function get_commande(Request $request): JsonResponse
+    #[Route('/api/get_commande/{id}', name: 'app_get_commande', methods: ['GET'])]
+    public function get_commande(Request $request,$id): JsonResponse
     {
-        $id = $request->get('id');
-
         if (empty($id)){
             return new JsonResponse(['message' => 'id not found'], Response::HTTP_NOT_FOUND);
         }
@@ -89,7 +87,7 @@ class CommandeController extends AbstractController
         $this->entityManager->persist($commande);
         $this->entityManager->flush();
 
-        return new JsonResponse(['message' => 'Commande added Success!'], Response::HTTP_OK);
+        return new JsonResponse(['message' => 'Commande added Success!','commande_id' => $commande->getId() ], Response::HTTP_OK);
     }
 
     #[Route('/api/remove_product_in_commande', name: 'app_remove_product_in_commande', methods: ['POST'])]
@@ -138,6 +136,7 @@ class CommandeController extends AbstractController
                 'price' => $product->getPrice(),
                 'subcategory' => $product->getSubcategory()->getName(),
                 'marque' => $product->getMarque()->getName(),
+                'image1' => $product->getImage1(),
             ];
         }
 
@@ -153,6 +152,7 @@ class CommandeController extends AbstractController
             ],
             'data_created' => $commande->getDataCreated(),
             'list_product' => $products,
+            'products_qte' => $commande->getProductsQte(),
         ];
 
         return $data;

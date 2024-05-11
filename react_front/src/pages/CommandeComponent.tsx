@@ -70,7 +70,6 @@ const CommandeComponent: React.FC = () => {
         }
 
         if (product_ids.length > 0){
-            console.log(product_ids)
             axios.post('https://localhost:8000/api/commande/add_commande',
                 {
                     product_id: product_ids,
@@ -82,7 +81,7 @@ const CommandeComponent: React.FC = () => {
                     }
                 }).then(r => {
                     localStorage.removeItem('selectedProducts');
-                    window.location.href = "/payment";
+                    window.location.href = "/payment" + '?commande_id=' + r.data.commande_id;
             }).catch(error => {
                 console.log(error);
                 if (error.response && error.response.status === 401) {

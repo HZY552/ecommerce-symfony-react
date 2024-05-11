@@ -50,6 +50,38 @@ class ApiUserController extends AbstractController
         }
     }
 
+    #[Route('/api/user/check/bytoken', name: 'app_api_get_user_by_token', methods: ['GET'])]
+    public function get_user_by_token(Request $request,JWTEncoderInterface $jwtManager): JsonResponse
+    {
+        $token = $request->headers->get('Authorization','');
+        $token = str_replace('Bearer ', '', $token);
+
+        $decodeed = $jwtManager->decode($token);
+        $user_email = $decodeed["username"];
+
+        if(empty($user_email)){
+            return new JsonResponse(['error'=>'404'], Response::HTTP_BAD_REQUEST);
+        }
+
+        $user = $this->entityManager->getRepository(User::class)->findOneBy(['email' => $user_email]);
+
+        if (!empty($user)){
+            $user_info = [
+                'id' => $user->getId(),
+                'email' => $user->getEmail(),
+                'roles' => $user->getRoles(),
+                'firstName' => $user->getFirstName(),
+                'lastName' => $user->getLastName(),
+                'phone' => $user->getPhone(),
+                'address' => $user->getAddress(),
+            ];
+
+            return new JsonResponse($user_info);
+        }else{
+            return new JsonResponse(['message' => 'User not found'], Response::HTTP_NOT_FOUND);
+        }
+    }
+
     #[Route('/api/user/check/check_user', name: 'app_api_check_user', methods: ['GET'])]
     public function check_user(Request $request,JWTEncoderInterface $jwtManager)
     {

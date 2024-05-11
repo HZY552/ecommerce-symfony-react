@@ -2,6 +2,9 @@
 
 namespace App\Controller;
 
+use App\Entity\Commande;
+use App\Entity\Facture;
+use App\Entity\Payment;
 use Doctrine\ORM\EntityManagerInterface;
 use Lexik\Bundle\JWTAuthenticationBundle\Encoder\JWTEncoderInterface;
 use Lexik\Bundle\JWTAuthenticationBundle\Exception\JWTDecodeFailureException;
@@ -24,9 +27,15 @@ class ApiUserController extends AbstractController
         $this->entityManager = $entityManager;
     }
 
-    #[Route('/api/user/{user_email}', name: 'app_api_user', methods: ['GET'])]
-    public function get_user(Request $request,$user_email): JsonResponse
+    #[Route('/api/user', name: 'app_api_user', methods: ['GET'])]
+    public function get_user(Request $request,JWTEncoderInterface $jwtManager): JsonResponse
     {
+        $token = $request->headers->get('Authorization','');
+        $token = str_replace('Bearer ', '', $token);
+
+        $decodeed = $jwtManager->decode($token);
+        $user_email = $decodeed["username"];
+
         if(empty($user_email)){
             return new JsonResponse(['error'=>'404'], Response::HTTP_BAD_REQUEST);
         }
@@ -48,6 +57,162 @@ class ApiUserController extends AbstractController
         }else{
             return new JsonResponse(['message' => 'User not found'], Response::HTTP_NOT_FOUND);
         }
+    }
+
+    #[Route('/api/user/commande/all', name: 'app_api_get_all_user_commande', methods: ['GET'])]
+    public function get_all_user_commande(Request $request,JWTEncoderInterface $jwtManager): JsonResponse
+    {
+        $token = $request->headers->get('Authorization','');
+        $token = str_replace('Bearer ', '', $token);
+
+        $decodeed = $jwtManager->decode($token);
+        $user_email = $decodeed["username"];
+
+        if(empty($user_email)){
+            return new JsonResponse(['error'=>'404'], Response::HTTP_BAD_REQUEST);
+        }
+
+        $user = $this->entityManager->getRepository(User::class)->findOneBy(['email' => $user_email]);
+
+        $commandes = $this->entityManager->getRepository(Commande::class)->findBy(['user_id' => $user],['id' => 'ASC']);
+
+        foreach ($commandes as $commande){
+            if (!$commande->isDeleteCommande()){
+                $product_qte_array = explode(",",$commande->getProductsQte());
+                $iterationCount = 0;
+                $products = [];
+                $totalPrice = 0;
+                foreach ($commande->getListProduct() as $product){
+
+                    $products[] = [
+                        'id' => $product->getId(),
+                        'name' => $product->getName(),
+                        'price' => $product->getPrice(),
+                        'image1' => $product->getImage1(),
+                        'qte' => $product_qte_array[$iterationCount],
+                    ];
+
+                    $totalPrice += $product->getPrice() * $product_qte_array[$iterationCount];
+                    $iterationCount++;
+                }
+
+                $payment = $this->entityManager->getRepository(Payment::class)->findOneBy(['commande_id' => $commande->getId()]);
+
+                $data[] = [
+                    "id" => $commande->getId(),
+                    "user_id" => $commande->getUserId()->getId(),
+                    "products" => $products,
+                    "product_qte" => $commande->getProductsQte(),
+                    "date_create" => $commande->getDataCreated(),
+                    "isdelete" => $commande->isDeleteCommande(),
+                    "is_pay" => !empty($payment),
+                    "totalPrice" => $totalPrice,
+                    "facture_id" => $this->entityManager->getRepository(Facture::class)->findOneBy(['payment_id'=>$this->entityManager->getRepository(Payment::class)->findOneBy(['commande_id'=>$commande->getId()])->getId()])->getId(),
+                ];
+            }
+        };
+
+        return new JsonResponse($data);
+    }
+
+    #[Route('/api/user/facture/all', name: 'app_api_get_all_user_facture', methods: ['GET'])]
+    public function get_all_user_facture(Request $request,JWTEncoderInterface $jwtManager): JsonResponse
+    {
+        $token = $request->headers->get('Authorization','');
+        $token = str_replace('Bearer ', '', $token);
+
+        $decodeed = $jwtManager->decode($token);
+        $user_email = $decodeed["username"];
+
+        if(empty($user_email)){
+            return new JsonResponse(['error'=>'404'], Response::HTTP_BAD_REQUEST);
+        }
+
+        $user = $this->entityManager->getRepository(User::class)->findOneBy(['email' => $user_email]);
+
+        $factures = $this->entityManager->getRepository(Facture::class)->findBy(['user_id' => $user]);
+
+        foreach ($factures as $facture){
+            $product_qte_array = explode(",",$facture->getPaymentId()->getCommandeId()->getProductsQte());
+            $iterationCount = 0;
+            $products = [];
+            foreach ($facture->getPaymentId()->getCommandeId()->getListProduct() as $product){
+
+                $products[] = [
+                    'id' => $product->getId(),
+                    'name' => $product->getName(),
+                    'price' => $product->getPrice(),
+                    'image1' => $product->getImage1(),
+                    'qte' => $product_qte_array[$iterationCount],
+                ];
+            }
+
+            $data[] = [
+                "id" => $facture->getId(),
+                "price" => $facture->getPriceTotal(),
+                "payment_id" => $facture->getPaymentId()->getId(),
+                "isdelete" => $facture->isDeleteFacture(),
+                "commande_id" => $facture->getPaymentId()->getCommandeId()->getId(),
+                "products" => $products,
+                "payment_method_id" => $facture->getPaymentId()->getPaymentMethodId(),
+                "date" => $facture->getPaymentId()->getCreateDate(),
+                "user_email" => $facture->getUserId()->getEmail(),
+                "phone" => $facture->getUserId()->getPhone(),
+                "address" => $facture->getUserId()->getAddress(),
+                "name" => $facture->getUserId()->getFirstname() . " " . $facture->getUserId()->getLastname(),
+            ];
+        }
+
+        return new JsonResponse($data);
+    }
+
+    #[Route('/api/user/get_factureById/{id}', name: 'app_api_get_factureById', methods: ['GET'])]
+    public function get_factureById(Request $request,JWTEncoderInterface $jwtManager,$id): JsonResponse
+    {
+        $token = $request->headers->get('Authorization','');
+        $token = str_replace('Bearer ', '', $token);
+
+        $decodeed = $jwtManager->decode($token);
+        $user_email = $decodeed["username"];
+
+        if(empty($user_email)){
+            return new JsonResponse(['error'=>'404'], Response::HTTP_BAD_REQUEST);
+        }
+
+        $user = $this->entityManager->getRepository(User::class)->findOneBy(['email' => $user_email]);
+
+        $facture = $this->entityManager->getRepository(Facture::class)->findOneBy(['id' => $id,'user_id' => $user]);
+
+        $product_qte_array = explode(",",$facture->getPaymentId()->getCommandeId()->getProductsQte());
+        $iterationCount = 0;
+        $products = [];
+        foreach ($facture->getPaymentId()->getCommandeId()->getListProduct() as $product){
+
+            $products[] = [
+                'id' => $product->getId(),
+                'name' => $product->getName(),
+                'price' => $product->getPrice(),
+                'image1' => $product->getImage1(),
+                'qte' => $product_qte_array[$iterationCount],
+            ];
+        }
+
+        $data = [
+            "id" => $facture->getId(),
+            "price" => $facture->getPriceTotal(),
+            "payment_id" => $facture->getPaymentId()->getId(),
+            "isdelete" => $facture->isDeleteFacture(),
+            "commande_id" => $facture->getPaymentId()->getCommandeId()->getId(),
+            "products" => $products,
+            "payment_method_id" => $facture->getPaymentId()->getPaymentMethodId(),
+            "date" => $facture->getPaymentId()->getCreateDate(),
+            "user_email" => $facture->getUserId()->getEmail(),
+            "phone" => $facture->getUserId()->getPhone(),
+            "address" => $facture->getUserId()->getAddress(),
+            "name" => $facture->getUserId()->getFirstname() . " " . $facture->getUserId()->getLastname(),
+        ];
+
+        return new JsonResponse($data);
     }
 
     #[Route('/api/user/check/bytoken', name: 'app_api_get_user_by_token', methods: ['GET'])]

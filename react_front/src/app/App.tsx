@@ -14,6 +14,8 @@ import CommandeComponent from "../pages/CommandeComponent";
 import PaymentComponent from "../pages/PaymentComponent";
 import {loadStripe} from "@stripe/stripe-js";
 import {Elements} from "@stripe/react-stripe-js";
+import PaymentSuccessComponent from "../pages/PaymentSuccessComponent";
+import FacturePDFComponent from "../components/FacturePDFComponent";
 
 const stripePromise = loadStripe('pk_test_REDACTED');
 
@@ -29,6 +31,7 @@ const App: React.FC = () => {
                 <Route path="/user/:options" element={
                         <ProtectedRoute>
                             <UserProfileComponent/>
+
                         </ProtectedRoute>
                     } />
                 <Route path="/category/:category/:subcategory" element={<CategoryComponent />}></Route>
@@ -43,6 +46,16 @@ const App: React.FC = () => {
                         <Elements stripe={stripePromise}>
                             <PaymentComponent />
                         </Elements>
+                    </ProtectedRoute>
+                } />
+                <Route path="/payment/success" element={
+                    <ProtectedRoute>
+                        <PaymentSuccessComponent />
+                    </ProtectedRoute>
+                } />
+                <Route path="/user/factures/id/:id" element={
+                    <ProtectedRoute>
+                        <FacturePDFComponent />
                     </ProtectedRoute>
                 } />
             </Routes>

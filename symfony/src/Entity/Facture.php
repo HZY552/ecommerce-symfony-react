@@ -36,6 +36,11 @@ class Facture
         return $this->payment_id;
     }
 
+    public function __toString(): string
+    {
+        return $this->payment_id->getPaymentMethodId();
+    }
+
     public function setPaymentId(?Payment $payment_id): static
     {
         $this->payment_id = $payment_id;

@@ -44,6 +44,9 @@ class Payment
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $paymentMethodId = null;
 
+    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    private ?\DateTimeInterface $create_date = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -51,7 +54,7 @@ class Payment
 
     public function __toString(): string
     {
-        return $this->status;
+        return $this->paymentMethodId;
     }
 
     public function getCommandeId(): ?Commande
@@ -170,6 +173,18 @@ class Payment
     public function setPaymentMethodId(?string $paymentMethodId): static
     {
         $this->paymentMethodId = $paymentMethodId;
+
+        return $this;
+    }
+
+    public function getCreateDate(): ?\DateTimeInterface
+    {
+        return $this->create_date;
+    }
+
+    public function setCreateDate(?\DateTimeInterface $create_date): static
+    {
+        $this->create_date = $create_date;
 
         return $this;
     }

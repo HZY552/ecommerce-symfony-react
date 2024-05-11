@@ -23,7 +23,7 @@ const ProfileComponents = () => {
     useEffect(() => {
         const token = localStorage.getItem('token'); // 获取 token
         if (token) {
-            axios.get<User>('https://localhost:8000/api/user/redacted@example.com', {
+            axios.get<User>('https://localhost:8000/api/user', {
                 headers: {
                     Accept: 'application/json',
                     'Authorization': `Bearer ${token}`

@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\Commande;
+use App\Entity\Facture;
 use App\Entity\Payment;
 use App\Entity\User;
 use App\Service\StripePaymentService;
@@ -100,8 +101,18 @@ class PaymentController extends AbstractController
         $payment->setPriceTotal($price);
         $payment->setCommandeId($commande);
         $payment->setStatus(1);
+        $now = new \DateTime('now');
+        $payment->setCreateDate($now);
 
         $this->entityManager->persist($payment);
+        $this->entityManager->flush();
+
+        $facture = new Facture();
+        $facture->setPaymentId($payment);
+        $facture->setPriceTotal($price);
+        $facture->setUserId($user);
+        $facture->setDeleteFacture(false);
+        $this->entityManager->persist($facture);
         $this->entityManager->flush();
 
         return new JsonResponse([

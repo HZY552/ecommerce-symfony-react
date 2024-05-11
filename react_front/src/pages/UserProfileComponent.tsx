@@ -4,6 +4,8 @@ import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 import {ListGroup} from "react-bootstrap";
 import ProfileComponents from "../components/ProfileComponents";
+import CommandesComponent from "../components/CommandesComponent";
+import FactureComponent from "../components/FactureComponent";
 import {useParams} from "react-router-dom";
 
 const UserProfileComponent: React.FC = () => {
@@ -16,9 +18,14 @@ const UserProfileComponent: React.FC = () => {
                 ( options === "change_password" ? (
                         <p>change_password</p>
                     ) :
+                    ( options === "commandes" ? (
+                            <CommandesComponent></CommandesComponent>
+                        ) : ( options === "factures" ? (
+                                <FactureComponent></FactureComponent>
+                            ) :
                     (
                         <p>null</p>
-                    ))}
+                    ))))}
         </div>
     );
 };

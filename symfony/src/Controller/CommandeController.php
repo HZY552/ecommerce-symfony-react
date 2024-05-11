@@ -36,11 +36,9 @@ class CommandeController extends AbstractController
         return new JsonResponse($this->EntityToJson($commande), Response::HTTP_OK);
     }
 
-    #[Route('/api/delete_commande', name: 'app_delete_commande', methods: ['DELETE'])]
-    public function delete_commande(Request $request): JsonResponse
+    #[Route('/api/delete_commande/{id}', name: 'app_delete_commande', methods: ['DELETE'])]
+    public function delete_commande(Request $request,$id): JsonResponse
     {
-        $id = $request->get('id');
-
         if (empty($id)){
             return new JsonResponse(['message' => 'id not found'], Response::HTTP_NOT_FOUND);
         }

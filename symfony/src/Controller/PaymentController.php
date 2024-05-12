@@ -119,6 +119,7 @@ class PaymentController extends AbstractController
             'success' => true,
             'paymentIntentId' => $payment->getId(),
             'status' => $payment->getStatus(),
+            'factur_id' => $facture->getId(),
         ]);
     }
 

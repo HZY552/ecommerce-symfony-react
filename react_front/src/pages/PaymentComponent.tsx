@@ -184,7 +184,7 @@ const PaymentComponent: React.FC = () => {
                         }
                     }).then(response => {
                         if (response.data.success){
-                            window.location.href = "/payment/success?paymentIntentId=" + response.data.paymentIntentId;
+                            window.location.href = "/payment/success?paymentIntentId=" + response.data.factur_id;
                         }
                     }).catch(error => {
                         setShow(true);

@@ -15,7 +15,23 @@ services:
       - JWT_SECRET_KEY=REDACTED
       - JWT_PUBLIC_KEY=%kernel.project_dir%/config/jwt/public.pem
       - JWT_PASSPHRASE=REDACTED
-      - CORS_ALLOW_ORIGIN='^https?://(localhost|127\.0\.0\.1)(:[0-9]+)?$'
+      - CORS_ALLOW_ORIGIN=http://localhost:3000
+      - STRIPE_SECRET_KEY=REDACTED
+      - STRIPE_PUBLIC_KEY=REDACTED
+
+  php-fpm:
+    build: ./php_fpm
+    container_name: php_fpm_backend
+    volumes:
+      - ./symfony:/var/www/html
+    environment:
+      - APP_ENV=dev
+      - APP_SECRET=REDACTED
+      - DATABASE_URL=postgresql://user_dev:REDACTED:5432/dev_600?serverVersion=16&charset=utf8
+      - JWT_SECRET_KEY=REDACTED
+      - JWT_PUBLIC_KEY=%kernel.project_dir%/config/jwt/public.pem
+      - JWT_PASSPHRASE=REDACTED
+      - CORS_ALLOW_ORIGIN=http://localhost:3000
       - STRIPE_SECRET_KEY=REDACTED
       - STRIPE_PUBLIC_KEY=REDACTED
 
@@ -28,6 +44,7 @@ services:
       - ./react_front:/index
     depends_on:
       - php-apache
+      - php-fpm
 
   postgres:
     image: postgres:13

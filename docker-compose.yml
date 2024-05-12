@@ -1,13 +1,13 @@
-version: '3.8'
-
 services:
   php-apache:
-    build: ./symfony
+    build: .
     container_name: symfony_backend
     ports:
       - "8000:80"
     volumes:
-      - ./symfony:/var/www/html
+      - ./symfony:/var/www/html  # Mount your application code into the container
+    depends_on:
+      - php-fpm
     environment:
       - APP_ENV=dev
       - APP_SECRET=REDACTED
@@ -16,11 +16,9 @@ services:
       - JWT_PUBLIC_KEY=%kernel.project_dir%/config/jwt/public.pem
       - JWT_PASSPHRASE=REDACTED
       - CORS_ALLOW_ORIGIN=http://localhost:3000
-      - STRIPE_SECRET_KEY=REDACTED
-      - STRIPE_PUBLIC_KEY=REDACTED
 
   php-fpm:
-    build: ./php_fpm
+    image: php:8.2-fpm
     container_name: php_fpm_backend
     volumes:
       - ./symfony:/var/www/html
@@ -32,8 +30,6 @@ services:
       - JWT_PUBLIC_KEY=%kernel.project_dir%/config/jwt/public.pem
       - JWT_PASSPHRASE=REDACTED
       - CORS_ALLOW_ORIGIN=http://localhost:3000
-      - STRIPE_SECRET_KEY=REDACTED
-      - STRIPE_PUBLIC_KEY=REDACTED
 
   react:
     build: ./react_front
@@ -44,7 +40,6 @@ services:
       - ./react_front:/index
     depends_on:
       - php-apache
-      - php-fpm
 
   postgres:
     image: postgres:13

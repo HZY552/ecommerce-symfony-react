@@ -71,7 +71,7 @@ const PaymentComponent: React.FC = () => {
     const commandeId = query.get('commande_id');
 
     useEffect(() => {
-        axios.get('https://localhost:8000/api/user/check/bytoken', {
+        axios.get('http://localhost:8000/api/user/check/bytoken', {
             headers: {
                 Accept: "application/json",
                 'Authorization': `Bearer ${localStorage.getItem('token')}`
@@ -90,7 +90,7 @@ const PaymentComponent: React.FC = () => {
             }
         );
 
-        axios.get('https://localhost:8000/api/get_commande/' + commandeId,{
+        axios.get('http://localhost:8000/api/get_commande/' + commandeId,{
             headers :{
                 Accept: 'application/json',
                 'Authorization': `Bearer ${localStorage.getItem('token')}`
@@ -169,7 +169,7 @@ const PaymentComponent: React.FC = () => {
                     setShow(true);
                     seterrorMessage(error.toString());
                 } else {
-                    await axios.post('https://localhost:8000/api/payment/create-payment-intent', {
+                    await axios.post('http://localhost:8000/api/payment/create-payment-intent', {
                         paymentMethodId: paymentMethod?.id,
                         city : city,
                         country : "FR",
@@ -208,7 +208,7 @@ const PaymentComponent: React.FC = () => {
                 {commande?.list_product.map((product,index) => (
                     <div className="d-flex flex-column align-items-start justify-content-around gap-2" key={product.id}>
                         <Card.Img variant="top"
-                                  src={`https://localhost:8000/product_images/${product.image1}`}
+                                  src={`http://localhost:8000/product_images/${product.image1}`}
                                   style={{
                                       padding: '10px',
                                       maxHeight: '200px',

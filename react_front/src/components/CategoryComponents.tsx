@@ -30,7 +30,7 @@ const CategoryComponent = () => {
     const { subcategory } = useParams<{ subcategory: string }>();
 
     useEffect(() => {
-        axios.get<Product[]>(`https://localhost:8000/api/product/get_product_by_subcategory/${subcategory}`,{
+        axios.get<Product[]>(`http://localhost:8000/api/product/get_product_by_subcategory/${subcategory}`,{
             headers:{
                 Accept: 'application/json',
             }
@@ -51,7 +51,7 @@ const CategoryComponent = () => {
                     products.map((product) => (
                         <a href={'/product/' + product.id} key={product.id}>
                             <Card style={{ width: '18rem' }}>
-                                <Card.Img variant="top" src={`https://localhost:8000/product_images/${product.image1}`} style={{
+                                <Card.Img variant="top" src={`http://localhost:8000/product_images/${product.image1}`} style={{
                                     padding: '10px',
                                     maxHeight: '200px',
                                     margin: '0 auto',

@@ -54,7 +54,7 @@ function OffCanvas() {
                             <div key={product.id}>
                                 <div className="d-flex flex-row justify-content-center align-items-center">
                                     <Card.Img variant="top"
-                                              src={`https://localhost:8000/product_images/${product.image1}`}
+                                              src={`http://localhost:8000/product_images/${product.image1}`}
                                               style={{
                                                   padding: '10px',
                                                   maxHeight: '150px',

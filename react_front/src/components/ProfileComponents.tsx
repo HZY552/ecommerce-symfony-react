@@ -23,7 +23,7 @@ const ProfileComponents = () => {
     useEffect(() => {
         const token = localStorage.getItem('token'); // 获取 token
         if (token) {
-            axios.get<User>('https://localhost:8000/api/user', {
+            axios.get<User>('http://localhost:8000/api/user', {
                 headers: {
                     Accept: 'application/json',
                     'Authorization': `Bearer ${token}`
@@ -49,7 +49,7 @@ const ProfileComponents = () => {
     const handleSave = () => {
         const token = localStorage.getItem('token');
         if (token) {
-            axios.post('https://localhost:8000/api/user/update', user, {
+            axios.post('http://localhost:8000/api/user/update', user, {
                 headers: {
                     'Authorization': `Bearer ${token}`
                 }

@@ -46,7 +46,7 @@ const CommandesComponent : React.FC = () => {
     const handleShowDiagShow = () => setShowDiag(true);
 
     useEffect(() => {
-        axios.get('https://localhost:8000/api/user/commande/all',{
+        axios.get('http://localhost:8000/api/user/commande/all',{
             headers : {
                 'Accept': 'application/json',
                 'Authorization': `Bearer ${localStorage.getItem('token')}`
@@ -63,7 +63,7 @@ const CommandesComponent : React.FC = () => {
     const handleDeleteCommande = (commande_id : string) => {
         const isConfirmed = window.confirm("Are you sure you want to delete?");
         if (isConfirmed) {
-            axios.delete('https://localhost:8000/api/delete_commande/' + commande_id,
+            axios.delete('http://localhost:8000/api/delete_commande/' + commande_id,
                 {
                     headers : {
                         'Accept': 'application/json',
@@ -105,7 +105,7 @@ const CommandesComponent : React.FC = () => {
                                     key={product.id}
                                 >
                                     <Card.Img
-                                        src={`https://localhost:8000/product_images/${product.image1}`}
+                                        src={`http://localhost:8000/product_images/${product.image1}`}
                                         style={{
                                             padding: '10px',
                                             maxHeight: '200px',

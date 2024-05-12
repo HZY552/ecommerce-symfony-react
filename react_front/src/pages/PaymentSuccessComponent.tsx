@@ -29,7 +29,7 @@ const PaymentSuccessComponent: React.FC = () => {
     const paymentIntentId = query.get('paymentIntentId');
 
     useEffect(() => {
-        axios.get('https://localhost:8000/api/user/check/bytoken', {
+        axios.get('http://localhost:8000/api/user/check/bytoken', {
             headers: {
                 Accept: "application/json",
                 'Authorization': `Bearer ${localStorage.getItem('token')}`

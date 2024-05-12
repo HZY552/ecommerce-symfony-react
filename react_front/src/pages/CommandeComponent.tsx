@@ -70,7 +70,7 @@ const CommandeComponent: React.FC = () => {
         }
 
         if (product_ids.length > 0){
-            axios.post('https://localhost:8000/api/commande/add_commande',
+            axios.post('http://localhost:8000/api/commande/add_commande',
                 {
                     product_id: product_ids,
                     products_qte: products_qte.toString()

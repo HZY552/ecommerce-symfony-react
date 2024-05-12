@@ -17,7 +17,7 @@ const LoginComponent: React.FC = () => {
     let navigate = useNavigate();
     const handleLogin = async ()=> {
 
-        axios.post('https://localhost:8000/api/login',{
+        axios.post('http://localhost:8000/api/login',{
             email: userEmail,
             password: password,
         },{

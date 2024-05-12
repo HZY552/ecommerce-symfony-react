@@ -38,7 +38,7 @@ const FacturePDFComponent : React.FC = () => {
     const [facture, setFacture ] = useState<Facture | null>(null);
 
     useEffect(() => {
-        axios.get('https://localhost:8000/api/user/get_factureById/' + id,
+        axios.get('http://localhost:8000/api/user/get_factureById/' + id,
             {
                 headers : {
                     'Accept': 'application/json',

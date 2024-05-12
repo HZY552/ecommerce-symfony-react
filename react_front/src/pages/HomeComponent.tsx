@@ -63,7 +63,7 @@ const HomeComponent: React.FC = () => {
     };
 
     useEffect(() => {
-        axios.get('https://localhost:8000/api/category/get_all_category',{
+        axios.get('http://localhost:8000/api/category/get_all_category',{
             headers:{
                 Accept: 'application/json',
             }
@@ -75,7 +75,7 @@ const HomeComponent: React.FC = () => {
                 console.error('There was an error!', error);
             });
 
-        axios.get('https://localhost:8000/api/product/get_product_by_category/COMPOSANTS',{
+        axios.get('http://localhost:8000/api/product/get_product_by_category/COMPOSANTS',{
             headers:{
                 Accept: 'application/json',
             }
@@ -85,7 +85,7 @@ const HomeComponent: React.FC = () => {
             console.error('There was an error!', error);
         })
 
-        axios.get('https://localhost:8000/api/product/get_product_by_category/PÉRIPHÉRIQUES',{
+        axios.get('http://localhost:8000/api/product/get_product_by_category/PÉRIPHÉRIQUES',{
             headers:{
                 Accept: 'application/json',
             }
@@ -95,7 +95,7 @@ const HomeComponent: React.FC = () => {
             console.error('There was an error!', error);
         })
 
-        axios.get('https://localhost:8000/api/product/get_product_by_category/PC GAMER',{
+        axios.get('http://localhost:8000/api/product/get_product_by_category/PC GAMER',{
             headers:{
                 Accept: 'application/json',
             }
@@ -105,7 +105,7 @@ const HomeComponent: React.FC = () => {
             console.error('There was an error!', error);
         })
 
-        axios.get('https://localhost:8000/api/product/get_product_by_category/PC PORTABLE',{
+        axios.get('http://localhost:8000/api/product/get_product_by_category/PC PORTABLE',{
             headers:{
                 Accept: 'application/json',
             }
@@ -163,7 +163,7 @@ const HomeComponent: React.FC = () => {
                             }} key={product.id}>
                                 <Card>
                                     <Card.Img variant="top"
-                                              src={`https://localhost:8000/product_images/${product.image1}`}
+                                              src={`http://localhost:8000/product_images/${product.image1}`}
                                               style={{
                                                   padding: '10px',
                                                   maxHeight: '200px',

@@ -22,7 +22,7 @@ function NavScrollExample() {
     const { token } = useAuth();
 
     useEffect(() => {
-        axios.get('https://localhost:8000/api/category/get_all_category',{
+        axios.get('http://localhost:8000/api/category/get_all_category',{
             headers:{
                 Accept: 'application/json',
             }

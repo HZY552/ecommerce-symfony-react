@@ -18,7 +18,7 @@ const RegisterComponent: React.FC = () => {
 
     const handleRegister = async () => {
         if (userPassword === userPasswordConfirm){
-            axios.post('https://localhost:8000/api/register',{
+            axios.post('http://localhost:8000/api/register',{
                 email: userEmail,
                 password: userPassword,
                 firstname: userFirstName,

@@ -40,7 +40,7 @@ const FactureComponent: FC = () => {
 
 
     useEffect(() => {
-        axios.get('https://localhost:8000/api/user/facture/all',
+        axios.get('http://localhost:8000/api/user/facture/all',
             {
                 headers : {
                     'Accept': 'application/json',
@@ -76,7 +76,7 @@ const FactureComponent: FC = () => {
                                     key={product.id}
                                 >
                                     <Card.Img
-                                        src={`https://localhost:8000/product_images/${product.image1}`}
+                                        src={`http://localhost:8000/product_images/${product.image1}`}
                                         style={{
                                             padding: '10px',
                                             maxHeight: '200px',

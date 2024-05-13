@@ -3,6 +3,7 @@ FROM php:8.3-fpm
 # Environment variable to avoid interactive prompts during package installations
 ENV DEBIAN_FRONTEND=noninteractive
 
+USER root
 # Install necessary packages and PHP extensions for PostgreSQL and Symfony
 RUN apt-get update && apt-get install -y \
     libicu-dev \
@@ -20,9 +21,15 @@ RUN apt-get update && apt-get install -y \
 
 RUN apt-get update && apt-get install -y libpq-dev
 
+RUN apt-get update && apt-get install -y \
+        libicu-dev \
+        && rm -rf /var/lib/apt/lists/*
+
 RUN apt-get install -y postgresql-client
 
 RUN docker-php-ext-install pdo_pgsql
+
+RUN docker-php-ext-install intl
 
 # Install Composer from the official image
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer

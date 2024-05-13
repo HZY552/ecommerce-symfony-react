@@ -127,7 +127,7 @@ const CommandeComponent: React.FC = () => {
                 <div className="d-flex flex-row justify-content-end align-content-end p-4">
                     <p className="fs-4">Total TTC : <strong className="text-danger">{String(totalPrice)}</strong> € </p>
                 </div>
-                <Button variant="primary" onClick={saveCommande}>Save and passe to payment</Button>
+                <Button variant="primary" onClick={saveCommande}>Go to payment</Button>
             </div>
         </div>
 

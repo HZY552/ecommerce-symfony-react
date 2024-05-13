@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, {useEffect, useState} from 'react';
 import Form from 'react-bootstrap/Form';
 import InputGroup from 'react-bootstrap/InputGroup';
 import Container from "react-bootstrap/Container";
@@ -10,31 +10,56 @@ interface token {
     token: string;
 }
 
-const LoginComponent: React.FC = () => {
-    const [userEmail,setUserEmail] = useState('');
-    const [password, setPassword] = useState('');
-    const [token, setToken] = useState<token>();
-    let navigate = useNavigate();
-    const handleLogin = async ()=> {
+    const LoginComponent: React.FC = () => {
+        const [userEmail,setUserEmail] = useState('');
+        const [password, setPassword] = useState('');
+        const [token, setToken] = useState<token>();
+        let navigate = useNavigate();
 
+<<<<<<< HEAD
         axios.post('http://localhost:8000/api/login',{
             email: userEmail,
             password: password,
         },{
             headers:{
                 Accept: 'application/json',
+=======
+        const handleLogin = async ()=> {
+
+            axios.post('https://localhost:8000/api/login',{
+                email: userEmail,
+                password: password,
+            },{
+                headers:{
+                    Accept: 'application/json',
+                }
+            }).then(response => {
+                setToken(response.data);
+                if (response.data.token !== null && response.data.token !== undefined && response.data.token !== ' ' && response.data.token !== ''){
+                    setToken(response.data.token);
+                    localStorage.setItem('token', response.data.token);
+                    window.location.href = "/";
+                }
+            }).catch(error => {
+                console.error('There was an error!', error);
+            })
+        }
+
+    useEffect(() => {
+        const handleKeylogin = (event: KeyboardEvent) => {
+            if (event.key === 'Enter') {
+                handleLogin(); // Appelle la fonction de connexion
+>>>>>>> bdd771d4a70d9b5ac305e6ff46e6892135d051ca
             }
-        }).then(response => {
-            setToken(response.data);
-            if (response.data.token !== null && response.data.token !== undefined && response.data.token !== ' ' && response.data.token !== ''){
-                setToken(response.data.token);
-                localStorage.setItem('token', response.data.token);
-                window.location.href = "/";
-            }
-        }).catch(error => {
-            console.error('There was an error!', error);
-        })
-    }
+        };
+
+        document.addEventListener('keydown', handleKeylogin);
+
+        return () => {
+            document.removeEventListener('keydown', handleKeylogin);
+        };
+
+    }, []); // [] signifie que l'effet ne se déclenche qu'une seule fois
 
     return (
         // change style

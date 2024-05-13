@@ -8,7 +8,13 @@ import CommandesComponent from "../components/CommandesComponent";
 import FactureComponent from "../components/FactureComponent";
 import {useParams} from "react-router-dom";
 
+
+
+
+
 const UserProfileComponent: React.FC = () => {
+
+
     const { options } = useParams<{options: string}>();
     return (
         <div className="d-flex flex-column p-3 mt-5 mb-5">
